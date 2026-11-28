@@ -43,6 +43,7 @@
 }
 
 @media (max-width: 767px) {
+  .network-background{    opacity: .4;}
   .network-background__canvas {
     opacity: 0.65;
   }

@@ -413,7 +413,7 @@ const TechnologiesPage = ()=>{
             itemListDescription="Frontend, backend, database, CMS, cloud, AI, UI/UX, and development technologies used by CodeTrios for web development, web applications, ecommerce, custom software, and digital solutions."
             itemListItems={schemaItemList}
         />
-        <section  className='servicesPage innerPageBg'>
+        <section  className='servicesPage innerPageBg allService'>
             <section  className="innerHeroBanner">
                 <NetworkBackground />
                 <Container>
@@ -447,8 +447,7 @@ const TechnologiesPage = ()=>{
                     </Col>
                 </Row>
                 </Container>
-            </div>
-            <section  className="ourPlatForm blockPadding" aria-labelledby="technology-stack-heading">
+<section  className="ourPlatForm" aria-labelledby="technology-stack-heading">
                 <Container>
                     <Row>
                         <Col>
@@ -494,7 +493,8 @@ const TechnologiesPage = ()=>{
                         </Col>
                     </Row>
                 </Container>
-            </section >
+            </section >                
+            </div> 
             {/* Related Services */}
             <div className='related-services blockPadding' aria-labelledby="technologies-services-heading">
                 <Container>
@@ -522,7 +522,7 @@ const TechnologiesPage = ()=>{
                 </Container>
             </div>
             {/* Frequently Asked Questions */}
-            <div className='whyChooseUs' aria-labelledby="technologies-faq-heading">
+            <div className='whyChooseUs block-mg-top' aria-labelledby="technologies-faq-heading">
                 <Container>
                     <Row>
                     <Col>
