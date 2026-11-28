@@ -1,6 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-// import contactImage from "../../assets/images/contact_img.webp";
-
 import ReCAPTCHA from "react-google-recaptcha";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
