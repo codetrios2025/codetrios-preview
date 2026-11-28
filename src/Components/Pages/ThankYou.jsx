@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import Style from "../CSS/Style.module.css";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 //Icon
@@ -31,8 +30,8 @@ const ThankyouPage = () => {
         <meta name="robots" content="noindex, follow"/>
         <link rel="canonical" href="https://www.codetrios.com/thank-you"/>
       </Helmet>
-      <div className={Style.innerPage}>
-        <div className={Style.thanksPage}>
+      <div>
+        <div className="thanksPage">
           <h1>Thank You for your interest!</h1>
           <p>
             We have received your information and someone from our team will be
