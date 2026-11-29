@@ -65,8 +65,8 @@ const AboutUs = () =>{
                           </div>
                             <p data-reveal="up">Codetrios is a <span>Best Website Development Company in Delhi/NCR</span>, ensures that the whole technical part is flawlessly managed and compliments the creative design of web pages with fast loading speed and error-free functioning.</p>
                             <p data-reveal="up">A Creative Web Designing Company in Delhi makes sure your website has a responsive, trendy design, with customers placed in the centre to give a Best representation to your business brand. </p>
-                            <p>We are professional eCommerce platforms, digital marketing, software development and web development With AI chatboat , helping businesses strengthen their online presence, improve customer engagement, and achieve sustainable growth in your business </p>
-                            <p>Our work doesn’t stop at launch. We provide continuous website maintenance, updates, security monitoring, and performance optimization to ensure long-term success. </p>
+                            <p data-reveal="up">We are professional eCommerce platforms, digital marketing, software development and web development With AI chatboat , helping businesses strengthen their online presence, improve customer engagement, and achieve sustainable growth in your business </p>
+                            <p data-reveal="up">Our work doesn’t stop at launch. We provide continuous website maintenance, updates, security monitoring, and performance optimization to ensure long-term success. </p>
                             {/* <ul>
                                 <li data-reveal="left">Top Digital Service: <span>We craft future-ready websites with creative finesse.</span></li>
                                 <li data-reveal="left">Seamless Digital Transformation: <span>We craft websites that redefine your online presence.</span></li>
@@ -118,7 +118,7 @@ const AboutUs = () =>{
                     <button type='button' onClick={formCloseHandler} className="closeBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-x preview-icon"><path vectorEffect="non-scaling-stroke" d="M18 6 6 18"/><path vectorEffect="non-scaling-stroke" d="m6 6 12 12"/></svg>
                     </button>
-                    <ContactUs />
+                    <ContactUs onSuccess={formCloseHandler} />
                 </div>
             </div>
         }
