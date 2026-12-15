@@ -5,6 +5,7 @@ import OrganizationSchema from "./OrganizationSchema";
 import WebsiteSchema from "./WebsiteSchema";
 import WebPageSchema from "./WebPageSchema";
 import ServiceSchema from "./ServiceSchema";
+import SoftwareSchema from "./SoftwareSchema";
 import BreadcrumbSchema from "./BreadcrumbSchema";
 import FAQSchema from "./FAQSchema";
 import ItemListSchema from "./ItemListSchema";
@@ -19,6 +20,12 @@ const SchemaGraph = ({
   serviceName,
   serviceDescription,
   serviceType,
+
+  softwareName,
+  softwareDescription,
+  softwareUrl,
+  softwareCategory = "BusinessApplication",
+  operatingSystem = "Web",
 
   breadcrumbs = [],
   faqs = [],
@@ -38,6 +45,14 @@ const SchemaGraph = ({
       serviceDescription &&
       serviceType &&
       pageUrl
+    );
+
+  const hasSoftwareData =
+    pageType === "software" &&
+    Boolean(
+      softwareName &&
+      softwareDescription &&
+      (softwareUrl || pageUrl)
     );
 
   const hasBreadcrumbs =
@@ -71,6 +86,17 @@ const SchemaGraph = ({
           description={serviceDescription}
           url={pageUrl}
           serviceType={serviceType}
+        />
+      )}
+
+      {/* Software application schema */}
+      {hasSoftwareData && (
+        <SoftwareSchema
+          name={softwareName}
+          description={softwareDescription}
+          url={softwareUrl || pageUrl}
+          applicationCategory={softwareCategory}
+          operatingSystem={operatingSystem}
         />
       )}
 

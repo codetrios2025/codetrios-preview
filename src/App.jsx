@@ -19,6 +19,8 @@ const WebHosting = lazy(() => import ('./Components/ServicesNew/AllServices/WebH
 const GeoSeoServices = lazy(() => import ('./Components/ServicesNew/AllServices/GeoSeoServices'));
 const WebsiteMaintenance = lazy(() => import ('./Components/ServicesNew/AllServices/WebsiteMaintenanceServices'));;
 const AIAutomation = lazy(() => import ('./Components/ServicesNew/AllServices/AIAutomation'));
+// Product page
+const AIChatbotSaaS = lazy(() => import ('./Components/Pages/Products/AIChatbotSaaS/AIChatbotSaaS'));
 // Other Pages
 const Technologies = lazy(() => import ('./Components/Pages/Technologies'));
 const Portfolio = lazy(() => import('./Components/Pages/Portfolios'));
@@ -51,7 +53,10 @@ function App() {
           <Route path="/geo-seo-services" element={<GeoSeoServices />} />
           <Route path="/website-maintenance-services" element={<WebsiteMaintenance />} />
           <Route path="ai-automation-solutions" element={<AIAutomation />}/>
-
+          
+          {/* product Routes */}
+          <Route path="/ai-chatbot-saas" element={<AIChatbotSaaS />}/>
+          
           {/* Other Routes */}
           <Route path="/technologies" element={<Technologies />} />
           <Route path="/portfolio" element={<Portfolio />} />
