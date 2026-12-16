@@ -41,7 +41,7 @@ const Footer = () => {
                     <a href="https://chatgpt.com/b/codetrios" target="_blank" rel="noopener noreferrer" aria-label="Find CodeTrios on ChatGPT" title="CodeTrios on ChatGPT">
                       <ChatGPTIcon />
                     </a>
-</li>
+                  </li>
               </ul>
               </div>
             </div>
@@ -67,16 +67,6 @@ const Footer = () => {
                       <Link to="/ai-chatbot-saas" title="AI Chatbot SaaS">
                         AI Chatbot SaaS
                       </Link>
-                    </li>
-                    <li>
-                      <a
-                        href="https://chatgpt.com/b/codetrios"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="CodeTrios on ChatGPT Business Hub"
-                      >
-                        ChatGPT Business Hub
-                      </a>
                     </li>
                   </ul>
                 </nav>

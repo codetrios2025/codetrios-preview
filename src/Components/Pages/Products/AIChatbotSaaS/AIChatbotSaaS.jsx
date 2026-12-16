@@ -786,14 +786,7 @@ export default function AIChatbotSaaS() {
                 <p>
                     Learn more about the CodeTrios AI Chatbot platform.
                 </p>
-                <a
-                    href={productUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="saas-faq-link"
-                >
-                    Explore the platform <ArrowUpRight size={16} />
-                </a>
+             
                 </div>
 
                 <div className="saas-faq-list">
