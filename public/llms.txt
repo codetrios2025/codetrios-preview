@@ -4,6 +4,9 @@
 > CodeTrios is a web development and digital solutions company in India, providing website design, web development, eCommerce development, custom software solutions, web application development, UI/UX design, AI automation, website maintenance, digital strategy consulting, web hosting, and SEO/GEO services.
 
 Website: https://www.codetrios.com/
+Business Name: CodeTrios
+Industry: Web Development and Digital Solutions
+Primary Market: India
 Email: info@codetrios.com
 Phone: +91 8882309150
 
@@ -55,6 +58,30 @@ Key areas include:
 - AI search discoverability
 - Search performance optimization
 
+## CodeTrios Products
+
+### CodeTrios AI Chatbot
+
+CodeTrios AI Chatbot is a website chatbot platform that uses website content as a knowledge source to answer visitor questions.
+
+Platform Features:
+
+- Automatic website content scanning
+- AI-powered website visitor responses
+- Custom enquiry forms
+- Lead and enquiry management
+- Excel export for enquiry records
+- FAQ and Q&A management
+- Word export for FAQ and Q&A content
+- Chatbot widget customisation
+- Website embed script
+
+Product Information:
+https://www.codetrios.com/ai-chatbot-saas
+
+Official Platform:
+https://chatbot.codetrios.com/
+
 ## Key Service Categories
 
 - Website Design and Responsive Web Design
@@ -72,9 +99,8 @@ Key areas include:
 
 CodeTrios works with modern web technologies and development platforms according to project requirements.
 
-Technology expertise includes:
-
 ### Frontend Development
+
 - HTML5
 - CSS3
 - JavaScript
@@ -83,21 +109,25 @@ Technology expertise includes:
 - jQuery
 
 ### Backend Development
+
 - Node.js
 - Express.js
 - PHP
 - REST APIs
 
 ### CMS and Website Platforms
+
 - WordPress
 - Elementor
 - Drupal
 
 ### Databases
+
 - MySQL
 - MongoDB
 
 ### Design and UI/UX
+
 - Figma
 - Adobe Photoshop
 

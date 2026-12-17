@@ -1,832 +1,761 @@
-
-import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import React from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   Bot,
-  BrainCircuit,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Globe2,
+  Globe,
   MessageCircle,
-  MessageSquare,
-  MousePointer2,
-  Network,
-  Search,
-  Sparkles,
-  Zap,
-  Code2,
+  ClipboardList,
+  FileSpreadsheet,
+  FileText,
+  Bell,
+  Palette,
   ShieldCheck,
-  RefreshCw,
-  Send,
-  Plus,
-  Minus,
-  Play,
+  GraduationCap,
+  Stethoscope,
+  BriefcaseBusiness,
+  Check,
+  Clock3,
+  Database,
+  Settings2,
+  Download,
+  Code2,
+  Sparkles,
+  ChevronDown,
 } from "lucide-react";
-import platformPdf from "../../../../assets/pdf/AI-Chatbot-SaaS-Platform-Pitch-Deck.pdf";
+
 import "./AIChatbotSaaS.css";
+
+import PLATFORM_PITCH from '../../../../assets/pdf/ai-chatbot-platform-pitch.pdf'
+import SEO from "../../../SEO/websiteMeta";
 import SchemaGraph from "../../../SEO/Schema/SchemaGraph";
-const productUrl = "https://chatbot.codetrios.com/";
+
+const PLATFORM_URL = "https://chatbot.codetrios.com/";
+const PAGE_TITLE =
+  "AI Chatbot for Websites | CodeTrios AI Chatbot";
+
+const PAGE_DESCRIPTION =
+  "Add an AI chatbot to your website with CodeTrios. Answer visitor questions using your website content and manage customer enquiries from one platform.";
+
+const PAGE_URL =
+  "https://www.codetrios.com/ai-chatbot-saas";
 
 const features = [
   {
-    number: "01",
-    icon: Globe2,
-    title: "Understands your website",
+    icon: Globe,
+    title: "Automatic Website Scanning",
     description:
-      "The chatbot reads your website content and uses that information as its knowledge source.",
-    className: "feature-large",
-    visual: "website",
+      "The AI chatbot scans your website pages and uses their content to answer visitor questions.",
   },
   {
-    number: "02",
-    icon: BrainCircuit,
-    title: "AI-powered answers",
+    icon: MessageCircle,
+    title: "AI-Powered Answers",
     description:
-      "Visitors can ask questions in natural language and receive answers based on your website information.",
-    className: "",
-    visual: "answers",
+      "Visitors can ask questions in a natural way and get answers based on the information on your website.",
   },
   {
-    number: "03",
-    icon: MessageSquare,
-    title: "Conversational experience",
+    icon: ClipboardList,
+    title: "Custom Enquiry Forms",
     description:
-      "Give website visitors a more natural way to explore your business information.",
-    className: "",
-    visual: "conversation",
+      "Create forms with your own text fields, phone numbers, email fields and dropdown options.",
   },
   {
-    number: "04",
-    icon: RefreshCw,
-    title: "Knowledge-led responses",
+    icon: Database,
+    title: "Lead Management",
     description:
-      "Help visitors find relevant information without manually searching through multiple pages.",
-    className: "feature-wide",
-    visual: "knowledge",
+      "View enquiries in one place and track their status from New to Contacted and Resolved.",
+  },
+  {
+    icon: FileSpreadsheet,
+    title: "Excel Export",
+    description:
+      "Download enquiry records in Excel format, with columns based on your custom form fields.",
+  },
+  {
+    icon: FileText,
+    title: "FAQ & Word Export",
+    description:
+      "Edit chatbot answers, manage frequently asked questions and export your Q&A content to Word.",
   },
 ];
 
-const workflow = [
+const industries = [
+  {
+    icon: GraduationCap,
+    title: "Schools & Colleges",
+    description:
+      "Collect admission enquiries with student details, parent contact numbers, class selection and other relevant information.",
+    fields: ["Student details", "Parent mobile number", "Class selection"],
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "IT Companies & Agencies",
+    description:
+      "Understand business requirements with enquiry forms for company details, services, project scope and estimated budget.",
+    fields: ["Business email", "Company name", "Service requirements"],
+  },
+  {
+    icon: Stethoscope,
+    title: "Clinics & Other Businesses",
+    description:
+      "Collect customer or patient enquiries using forms customised for your business and its services.",
+    fields: ["Name and contact", "Department selection", "Appointment preference"],
+  },
+];
+
+const steps = [
   {
     number: "01",
-    icon: Globe2,
-    title: "Add your website",
+    icon: Globe,
+    title: "Add Your Website",
     description:
-      "Start with your website URL so the platform can read your available website content.",
+      "Enter your website so the platform can scan its available pages and content.",
   },
   {
     number: "02",
-    icon: Search,
-    title: "Build website knowledge",
+    icon: Bot,
+    title: "Build Your AI Knowledge",
     description:
-      "Your website information becomes the knowledge source for answering visitor questions.",
+      "The platform uses your website content to prepare answers for common visitor questions.",
   },
   {
     number: "03",
-    icon: MessageCircle,
-    title: "Visitors ask questions",
+    icon: Settings2,
+    title: "Customise Your Enquiry Form",
     description:
-      "Visitors interact with the chatbot and ask questions about your business or services.",
+      "Choose a form preset or add fields that match the information your business needs.",
   },
   {
     number: "04",
-    icon: Sparkles,
-    title: "Get AI-powered answers",
+    icon: Code2,
+    title: "Add the Chatbot to Your Website",
     description:
-      "The chatbot responds using the information available from your website content.",
+      "Copy the embed script and add the chatbot widget to your website.",
   },
 ];
 
 const faqs = [
   {
-    question: "What is the CodeTrios AI Chatbot?",
+    question: "What is CodeTrios AI Chatbot?",
     answer:
-      "CodeTrios AI Chatbot is a website-focused AI chatbot platform. It reads website content and helps answer visitor questions using that information.",
+      "CodeTrios AI Chatbot is an AI-powered website assistant that uses your website content to answer visitor questions. It also helps you collect and manage enquiries through customised forms.",
   },
   {
-    question: "How does the chatbot get information about my business?",
+    question: "How does the chatbot answer visitor questions?",
     answer:
-      "The platform reads the content available on your website and uses it as a knowledge source for responding to visitor questions.",
+      "The platform scans your website content and uses that information as its knowledge source. Visitors can ask questions through the chatbot and receive answers based on your website information.",
   },
   {
-    question: "Do I need to manually write every chatbot answer?",
+    question: "Can I customise the enquiry form?",
     answer:
-      "The platform is designed to answer questions using the website content it reads, rather than requiring you to manually prepare every possible question and answer.",
+      "Yes. You can customise form titles, text fields, phone and email fields, dropdown options and other fields according to your business requirements.",
   },
   {
-    question: "Can visitors ask questions in their own words?",
+    question: "Can I use different enquiry forms for my industry?",
     answer:
-      "Visitors can ask questions conversationally. The chatbot uses the available website information to provide relevant responses.",
+      "Yes. The platform includes form presets for schools and colleges, IT companies and agencies, clinics, and other businesses. You can also customise the fields.",
   },
   {
-    question: "Where can I explore the chatbot platform?",
+    question: "How can I manage and export enquiries?",
     answer:
-      "You can visit the CodeTrios AI Chatbot platform at chatbot.codetrios.com to explore the product.",
+      "You can view enquiries in the client portal, track their status, and export lead records to Excel. You can also export FAQ and Q&A content to Word.",
+  },
+  {
+    question: "How do I add the chatbot to my website?",
+    answer:
+      "After setting up your chatbot, copy the provided embed script and add it to your website. The platform describes support for websites built with WordPress, React or HTML.",
+  },
+  {
+    question: "Does CodeTrios AI Chatbot offer a free trial?",
+    answer:
+      "Yes. The platform offers a 7-day free trial. The trial includes access to the platform features described in the subscription plan.",
+  },
+  {
+    question: "Can I customise the chatbot with my brand?",
+    answer:
+      "Yes. White-label options let you use your brand logo, colour and custom greeting message on the chatbot widget.",
   },
 ];
 
-const demoResponses = {
-  services:
-    "You can explore the services and information available on this website. Ask me about a specific service to learn more.",
-  process:
-    "I can help you find information about how the business works by using the content available on its website.",
-  contact:
-    "You can explore the website's contact information to find the available ways to get in touch.",
-};
+const plans = [
+  {
+    name: "Monthly",
+    duration: "1 Month",
+    price: "₹2,499",
+    note: "Standard price",
+  },
+  {
+    name: "Quarterly",
+    duration: "3 Months",
+    price: "₹6,747",
+    oldPrice: "₹7,497",
+    discount: "10% OFF",
+  },
+  {
+    name: "Half-Yearly",
+    duration: "6 Months",
+    price: "₹12,745",
+    oldPrice: "₹14,994",
+    discount: "15% OFF",
+  },
+  {
+    name: "Annual",
+    duration: "12 Months",
+    price: "₹23,990",
+    oldPrice: "₹29,988",
+    discount: "20% OFF",
+  },
+];
 
-function SectionLabel({ children }) {
+function SectionHeading({ eyebrow, title, description, centered = false }) {
   return (
-    <div className="saas-section-label">
-      <span className="saas-label-dot" />
-      {children}
+    <div className={`saas-section-heading ${centered ? "is-centered" : ""}`}>
+      <span className="saas-eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
     </div>
   );
 }
 
-function ChatbotPreview() {
-  const [activeQuestion, setActiveQuestion] = useState("services");
+const breadcrumbs = [
+  {
+    name: "Home",
+    url: "https://www.codetrios.com/",
+  },
+  {
+    name: "AI Chatbot SaaS",
+    url: PAGE_URL,
+  },
+];
 
-  const questions = [
-    { key: "services", label: "What services do you offer?" },
-    { key: "process", label: "How does it work?" },
-    { key: "contact", label: "How can I contact you?" },
-  ];
-
-  return (
-    <div className="saas-chat-window">
-      <div className="saas-chat-header">
-        <div className="saas-chat-brand">
-          <div className="saas-chat-avatar">
-            <Bot size={20} />
-          </div>
-          <div>
-            <strong>AI Assistant</strong>
-            <span>
-              <i /> Online preview
-            </span>
-          </div>
-        </div>
-        <span className="saas-chat-menu">•••</span>
-      </div>
-
-      <div className="saas-chat-body">
-        <div className="saas-chat-date">CONVERSATION PREVIEW</div>
-
-        <div className="saas-message saas-message-bot">
-          <div className="saas-message-icon">
-            <Sparkles size={15} />
-          </div>
-          <div className="saas-message-content">
-            <span className="saas-message-name">AI Assistant</span>
-            <p>
-              Hi there! 👋 I'm here to help you explore the information on
-              this website. What would you like to know?
-            </p>
-          </div>
-        </div>
-
-        <div className="saas-chat-question-list">
-          <span>TRY ASKING</span>
-          {questions.map((question) => (
-            <button
-              type="button"
-              key={question.key}
-              className={
-                activeQuestion === question.key ? "active" : ""
-              }
-              onClick={() => setActiveQuestion(question.key)}
-            >
-              {question.label}
-              <ArrowUpRight size={14} />
-            </button>
-          ))}
-        </div>
-
-        <div className="saas-message saas-message-user">
-          <p>{questions.find((q) => q.key === activeQuestion)?.label}</p>
-        </div>
-
-        <div className="saas-message saas-message-bot saas-demo-answer">
-          <div className="saas-message-icon">
-            <Sparkles size={15} />
-          </div>
-          <div className="saas-message-content">
-            <span className="saas-message-name">AI Assistant</span>
-            <p>{demoResponses[activeQuestion]}</p>
-            <span className="saas-demo-note">
-              Illustrative interface preview
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="saas-chat-input">
-        <span>Ask a question...</span>
-        <button type="button" aria-label="Demo preview only">
-          <Send size={16} />
-        </button>
-      </div>
-      <div className="saas-chat-powered">
-        Powered by <strong>CodeTrios AI</strong>
-      </div>
-    </div>
-  );
-}
-
-function WebsiteKnowledgeVisual() {
-  return (
-    <div className="saas-website-visual">
-      <div className="saas-browser-bar">
-        <div className="saas-browser-dots">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="saas-browser-address">
-          <ShieldCheck size={12} />
-          yourwebsite.com
-        </div>
-      </div>
-      <div className="saas-website-content">
-        <div className="saas-website-sidebar">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="saas-website-lines">
-          <div className="saas-skeleton-title" />
-          <div className="saas-skeleton-line" />
-          <div className="saas-skeleton-line short" />
-          <div className="saas-skeleton-card">
-            <div />
-            <span />
-            <span />
-          </div>
-        </div>
-      </div>
-      <div className="saas-reading-status">
-        <span className="saas-status-icon">
-          <Check size={13} />
-        </span>
-        <div>
-          <strong>Website content</strong>
-          <small>Knowledge source preview</small>
-        </div>
-        <span className="saas-status-live">READY</span>
-      </div>
-    </div>
-  );
-}
-
-export default function AIChatbotSaaS() {
-  const [openFaq, setOpenFaq] = useState(0);
-
+function AIChatbotSaaS() {
   return (
     <>
-        <SchemaGraph
-            pageType="software"
-            pageName="CodeTrios AI Chatbot SaaS"
-            pageDescription="AI chatbot software that reads website content and answers visitor questions."
-            pageUrl="https://www.codetrios.com/ai-chatbot-saas"
+      <SEO page="ai-chatbot-saas" />
+      <SchemaGraph
+        pageType="software"
 
-            softwareName="CodeTrios AI Chatbot"
-            softwareDescription="An AI-powered website chatbot that uses website content to answer visitor questions."
-            softwareUrl="https://chatbot.codetrios.com/"
-            softwareCategory="BusinessApplication"
-            operatingSystem="Web"
+        // WebPage Schema
+        pageName={PAGE_TITLE}
+        pageDescription={PAGE_DESCRIPTION}
+        pageUrl={PAGE_URL}
 
-            breadcrumbs={[
-                { name: "Home", url: "https://www.codetrios.com/" },
-                { name: "Products", url: "https://www.codetrios.com/products" },
-                {
-                name: "AI Chatbot SaaS",
-                url: "https://www.codetrios.com/ai-chatbot-saas",
-                },
-            ]}
+        // SoftwareApplication Schema
+        softwareName="CodeTrios AI Chatbot"
+        softwareDescription={PAGE_DESCRIPTION}
+        softwareUrl={PLATFORM_URL}
+        softwareCategory="BusinessApplication"
+        operatingSystem="Web"
 
-            faqs={faqs}
-            />
-        <main className="ai-saas-page">
-        <Helmet>
-            <title>AI Chatbot SaaS Platform for Websites | CodeTrios</title>
-            <meta
-            name="description"
-            content="Explore CodeTrios AI Chatbot, a website-focused AI chatbot platform that reads your website content and answers visitor questions."
-            />
-            <link
-            rel="canonical"
-            href="https://www.codetrios.com/ai-chatbot-saas"
-            />
-            <meta name="robots" content="index, follow" />
-        </Helmet>
+        // Breadcrumb Schema
+        breadcrumbs={breadcrumbs}
 
-        {/* HERO */}
+        // FAQ Schema
+        faqs={faqs}
+      />
+      <main className="ai-saas-page">
+        {/* 1. HERO */}
         <section className="saas-hero">
-            <div className="saas-hero-grid" />
-            <div className="saas-hero-glow saas-glow-one" />
-            <div className="saas-hero-glow saas-glow-two" />
+          <div className="saas-hero-glow saas-hero-glow-one" />
+          <div className="saas-hero-glow saas-hero-glow-two" />
 
-            <div className="container saas-container">
-            <div className="saas-hero-layout">
-                <div className="saas-hero-content">
-                <div className="saas-eyebrow">
-                    <span className="saas-eyebrow-icon">
-                    <Sparkles size={14} />
-                    </span>
-                    INTRODUCING CODETRIOS AI CHATBOT
-                </div>
+          <div className="saas-container saas-hero-grid">
+            <div className="saas-hero-content">
+              <span className="saas-eyebrow">
+                <Sparkles size={15} />
+                CODETRIOS AI CHATBOT PLATFORM
+              </span>
 
-                <h1>
-                    Your Website.
-                    <br />
-                    <span>Smarter Conversations.</span>
-                </h1>
+              <h1>
+                Turn Website Visitors Into
+                <span> More Business Enquiries</span>
+              </h1>
 
-                <p className="saas-hero-description">
-                    Turn your website content into an AI-powered knowledge
-                    experience. Help visitors ask questions and discover
-                    information through natural conversations.
-                </p>
+              <p className="saas-hero-description">
+                Give your website visitors quick answers with an AI chatbot.
+                Collect enquiries through custom forms and manage leads from one
+                simple dashboard.
+              </p>
 
-                <div className="saas-hero-actions">
-                    <a href={platformPdf} target="_blank" rel="noopener noreferrer" className="saas-btn saas-btn-primary">
-                    Explore AI Chatbot <ArrowUpRight size={17} /></a>
-                    <a href="/contact-us" className="saas-btn saas-btn-outline">Talk to CodeTrios<ArrowRight size={17} /></a>
-                </div>
+              <div className="saas-hero-actions">
+                <a
+                  href="/contact-us"
+                  rel="noopener noreferrer"
+                  className="saas-btn saas-btn-primary"
+                >
+                  Discuss Your Project
+                  <ArrowUpRight size={18} />
+                </a>
 
-                {/* <div className="saas-hero-trust">
-                    <div className="saas-trust-icon">
-                    <Globe2 size={16} />
-                    </div>
-                    <span>
-                    Built around your website content
-                    </span>
-                </div> */}
-                </div>
+                <a href="#saas-features" className="saas-btn saas-btn-outline">
+                  Explore Features
+                  <ArrowRight size={17} />
+                </a>
+              </div>
 
-                {/* <div className="saas-hero-product">
-                <div className="saas-product-orbit saas-orbit-one" />
-                <div className="saas-product-orbit saas-orbit-two" />
-
-                <div className="saas-floating-tag saas-tag-top">
-                    <span className="saas-tag-icon">
-                    <BrainCircuit size={16} />
-                    </span>
-                    <span>
-                    <strong>Website knowledge</strong>
-                    <small>AI-powered experience</small>
-                    </span>
-                </div>
-
-                <ChatbotPreview />
-
-                <div className="saas-floating-tag saas-tag-bottom">
-                    <span className="saas-tag-icon">
-                    <MessageCircle size={16} />
-                    </span>
-                    <span>
-                    <strong>Natural conversations</strong>
-                    <small>Ask. Explore. Discover.</small>
-                    </span>
-                </div>
-                </div> */}
+              <div className="saas-hero-points">
+                <span>
+                  <Check size={16} /> Website-based answers
+                </span>
+                <span>
+                  <Check size={16} /> Custom enquiry forms
+                </span>
+                <span>
+                  <Check size={16} /> Lead management
+                </span>
+              </div>
             </div>
-            </div>
+
+            
+          </div>
         </section>
 
-        {/* INTRO STRIP */}
-        <section className="saas-intro-strip">
-            <div className="container saas-container">
-            <div className="saas-intro-inner">
-                <span>
-                <Zap size={16} /> WEBSITE KNOWLEDGE
-                </span>
-                <i />
-                <span>
-                <MessageCircle size={16} /> AI CONVERSATIONS
-                </span>
-                <i />
-                <span>
-                <Sparkles size={16} /> SMARTER DISCOVERY
-                </span>
+        {/* 2. PROBLEM / SOLUTION */}
+        <section className="saas-section saas-problem-section">
+          <div className="saas-container">
+            <SectionHeading
+              eyebrow="A BETTER WEBSITE EXPERIENCE"
+              title="Don't Let Website Visitors Leave with Unanswered Questions"
+              description="Visitors may leave when they cannot find the information they need or do not know how to contact your business. CodeTrios AI Chatbot helps make those conversations easier."
+              centered
+            />
+
+            <div className="saas-problem-grid">
+              <article className="saas-problem-card saas-problem-muted">
+                <div className="saas-card-icon saas-icon-red">
+                  <Clock3 size={23} />
+                </div>
+                <h3>Without an AI Chatbot</h3>
+                <ul>
+                  <li>Visitors may struggle to find the right information.</li>
+                  <li>Basic forms may not collect the details your team needs.</li>
+                  <li>Enquiries can become difficult to organise and follow up.</li>
+                </ul>
+              </article>
+
+              <article className="saas-problem-card saas-problem-highlight">
+                <div className="saas-card-icon saas-icon-blue">
+                  <Bot size={23} />
+                </div>
+                <h3>With CodeTrios AI Chatbot</h3>
+                <ul>
+                  <li>Visitors can ask questions about your website content.</li>
+                  <li>Custom forms help collect relevant enquiry details.</li>
+                  <li>Your team can manage and export enquiries from one place.</li>
+                </ul>
+              </article>
             </div>
-            </div>
+          </div>
         </section>
 
-        {/* PROBLEM / SOLUTION */}
-        <section className="saas-problem-section saas-section">
-            <div className="container saas-container">
-            <div className="saas-centered-heading">
-                <SectionLabel>THE EXPERIENCE</SectionLabel>
-                <h2>
-                Don't make visitors
-                <br />
-                <span>search for every answer.</span>
-                </h2>
-                <p>
-                Your website already contains valuable information. Give
-                visitors a conversational way to explore it.
-                </p>
-            </div>
-
-            <div className="saas-problem-layout">
-                <div className="saas-problem-card">
-                <div className="saas-card-topline">
-                    <span className="saas-card-symbol saas-symbol-muted">
-                    <Search size={19} />
-                    </span>
-                    <span className="saas-card-kicker">THE TRADITIONAL WAY</span>
-                </div>
-                <h3>Visitors search. Click. Search again.</h3>
-                <div className="saas-search-flow">
-                    <div>
-                    <Search size={16} />
-                    <span>Open a website page</span>
-                    <ChevronRight size={15} />
-                    </div>
-                    <div>
-                    <Search size={16} />
-                    <span>Look through the content</span>
-                    <ChevronRight size={15} />
-                    </div>
-                    <div>
-                    <Search size={16} />
-                    <span>Try another page</span>
-                    <ChevronRight size={15} />
-                    </div>
-                </div>
-                <p className="saas-card-footnote">
-                    Finding information can take multiple steps.
-                </p>
-                </div>
-
-                <div className="saas-problem-arrow">
-                <ArrowRight size={24} />
-                </div>
-
-                <div className="saas-solution-card">
-                <div className="saas-card-topline">
-                    <span className="saas-card-symbol saas-symbol-bright">
-                    <Sparkles size={19} />
-                    </span>
-                    <span className="saas-card-kicker">THE AI WAY</span>
-                </div>
-                <h3>Ask a question. Discover an answer.</h3>
-                <div className="saas-solution-chat">
-                    <div className="saas-mini-user">
-                    Where can I find the information I need?
-                    </div>
-                    <div className="saas-mini-bot">
-                    <Sparkles size={15} />
-                    <span>
-                        Ask me anything about this website. I'll help you explore
-                        its content.
-                    </span>
-                    </div>
-                </div>
-                <p className="saas-card-footnote">
-                    A more conversational way to explore website information.
-                </p>
-                </div>
-            </div>
-            </div>
-        </section>
-
-        {/* FEATURES */}
-        <section className="saas-features-section saas-section">
-            <div className="container saas-container">
-            <div className="saas-section-heading-row">
-                <div>
-                <SectionLabel>PRODUCT CAPABILITIES</SectionLabel>
-                <h2>
-                    Your website content.
-                    <br />
-                    <span>A smarter way to explore.</span>
-                </h2>
-                </div>
-                <p>
-                Bring your website information into a conversational
-                experience that makes discovery feel more natural.
-                </p>
-            </div>
+        {/* 3. FEATURES */}
+        <section className="saas-section saas-features-section" id="saas-features">
+          <div className="saas-container">
+            <SectionHeading
+              eyebrow="PLATFORM FEATURES"
+              title="Everything You Need to Answer, Collect and Manage Enquiries"
+              description="From website-based answers to lead exports, manage important visitor interactions with one platform."
+              centered
+            />
 
             <div className="saas-feature-grid">
-                {features.map((feature) => {
+              {features.map((feature) => {
                 const Icon = feature.icon;
 
                 return (
-                    <article
-                    className={`saas-feature-card ${feature.className}`}
-                    key={feature.number}
-                    >
-                    <div className="saas-feature-card-top">
-                        <span className="saas-feature-icon">
-                        <Icon size={21} />
-                        </span>
-                        <span className="saas-feature-number">
-                        {feature.number}
-                        </span>
+                  <article className="saas-feature-card" key={feature.title}>
+                    <div className="saas-feature-icon">
+                      <Icon size={23} />
                     </div>
-
-                    <div className="saas-feature-copy">
-                        <h3>{feature.title}</h3>
-                        <p>{feature.description}</p>
-                    </div>
-
-                    {feature.visual === "website" && <WebsiteKnowledgeVisual />}
-
-                    {feature.visual === "answers" && (
-                        <div className="saas-answer-visual">
-                        <div className="saas-answer-question">
-                            <span>QUESTION</span>
-                            <p>What does this website offer?</p>
-                        </div>
-                        <div className="saas-answer-response">
-                            <Sparkles size={16} />
-                            <div>
-                            <span>AI RESPONSE</span>
-                            <div className="saas-answer-line" />
-                            <div className="saas-answer-line short" />
-                            </div>
-                        </div>
-                        </div>
-                    )}
-
-                    {feature.visual === "conversation" && (
-                        <div className="saas-conversation-visual">
-                        <div className="saas-conversation-bubble">
-                            Hi! How can I help you today?
-                        </div>
-                        <div className="saas-conversation-bubble user">
-                            I want to know more.
-                        </div>
-                        <div className="saas-typing">
-                            <i />
-                            <i />
-                            <i />
-                        </div>
-                        </div>
-                    )}
-
-                    {feature.visual === "knowledge" && (
-                        <div className="saas-knowledge-visual">
-                        <div className="saas-knowledge-node main">
-                            <Globe2 size={19} />
-                            <span>Website content</span>
-                        </div>
-                        <div className="saas-knowledge-connector">
-                            <i />
-                            <i />
-                            <i />
-                        </div>
-                        <div className="saas-knowledge-node result">
-                            <BrainCircuit size={19} />
-                            <span>AI-powered answers</span>
-                        </div>
-                        </div>
-                    )}
-                    </article>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </article>
                 );
-                })}
+              })}
             </div>
-            </div>
+          </div>
         </section>
 
-        {/* HOW IT WORKS */}
-        <section
-            className="saas-workflow-section saas-section"
-            id="how-it-works"
-        >
-            <div className="container saas-container">
-            <div className="saas-centered-heading">
-                <SectionLabel>SIMPLE WORKFLOW</SectionLabel>
-                <h2>
-                From website content
-                <br />
-                <span>to AI conversations.</span>
-                </h2>
-                <p>
-                A straightforward journey that connects your website
-                information with visitor questions.
-                </p>
+        {/* 4. INDUSTRY FORMS */}
+        <section className="saas-section saas-industry-section">
+          <div className="saas-container">
+            <SectionHeading
+              eyebrow="FOR DIFFERENT BUSINESS NEEDS"
+              title="Enquiry Forms That Match Your Industry"
+              description="Every business needs different information. Create enquiry forms with fields that suit the way your organisation works."
+              centered
+            />
+
+            <div className="saas-industry-grid">
+              {industries.map((industry) => {
+                const Icon = industry.icon;
+
+                return (
+                  <article className="saas-industry-card" key={industry.title}>
+                    <div className="saas-industry-icon">
+                      <Icon size={25} />
+                    </div>
+
+                    <h3>{industry.title}</h3>
+                    <p>{industry.description}</p>
+
+                    <ul>
+                      {industry.fields.map((field) => (
+                        <li key={field}>
+                          <Check size={16} />
+                          {field}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
             </div>
 
-            <div className="saas-workflow">
-                <div className="saas-workflow-line" />
-                {workflow.map((step) => {
+            <p className="saas-industry-note">
+              You can also add and customise fields to match your own enquiry
+              process.
+            </p>
+          </div>
+        </section>
+
+        {/* 5. CLIENT PORTAL */}
+        <section className="saas-section saas-dashboard-section">
+          <div className="saas-container saas-dashboard-grid">
+            <div className="saas-dashboard-content">
+              <span className="saas-eyebrow">YOUR CLIENT PORTAL</span>
+              <h2>Keep Your Enquiries and Chatbot Content Organised</h2>
+              <p>
+                Use the CodeTrios client portal to manage incoming enquiries,
+                update your chatbot content and export records when your team
+                needs them.
+              </p>
+
+              <div className="saas-dashboard-list">
+                <div>
+                  <span className="saas-list-icon">
+                    <ClipboardList size={19} />
+                  </span>
+                  <div>
+                    <strong>Track enquiry status</strong>
+                    <p>Organise leads as New, Contacted or Resolved.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="saas-list-icon">
+                    <FileSpreadsheet size={19} />
+                  </span>
+                  <div>
+                    <strong>Export leads to Excel</strong>
+                    <p>Download enquiry details in .xls format.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="saas-list-icon">
+                    <FileText size={19} />
+                  </span>
+                  <div>
+                    <strong>Edit and export FAQs</strong>
+                    <p>Update answers and export your Q&A content to Word.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="saas-list-icon">
+                    <Palette size={19} />
+                  </span>
+                  <div>
+                    <strong>Customise your chatbot</strong>
+                    <p>Update form fields, colours, contact details and greeting.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={PLATFORM_PITCH} 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="saas-text-link"
+              >
+                Explore the Platform <ArrowUpRight size={18} />
+              </a>
+            </div>
+
+            <div className="saas-dashboard-visual">
+              <div className="saas-dashboard-mock">
+                <div className="saas-dashboard-header">
+                  <div>
+                    <span className="saas-dashboard-kicker">OVERVIEW</span>
+                    <h3>Enquiry Management</h3>
+                  </div>
+                  <span className="saas-dashboard-menu">
+                    <Settings2 size={18} />
+                  </span>
+                </div>
+
+                <div className="saas-dashboard-stats">
+                  <div>
+                    <small>New</small>
+                    <strong>Enquiries</strong>
+                    <span className="saas-stat-dot blue" />
+                  </div>
+                  <div>
+                    <small>In progress</small>
+                    <strong>Contacted</strong>
+                    <span className="saas-stat-dot orange" />
+                  </div>
+                  <div>
+                    <small>Completed</small>
+                    <strong>Resolved</strong>
+                    <span className="saas-stat-dot green" />
+                  </div>
+                </div>
+
+                <div className="saas-dashboard-table">
+                  <div className="saas-table-heading">
+                    <span>Enquiry</span>
+                    <span>Status</span>
+                  </div>
+                  <div className="saas-table-row">
+                    <span>
+                      <i /> Website enquiry
+                    </span>
+                    <b className="status-new">New</b>
+                  </div>
+                  <div className="saas-table-row">
+                    <span>
+                      <i /> Service enquiry
+                    </span>
+                    <b className="status-contacted">Contacted</b>
+                  </div>
+                  <div className="saas-table-row">
+                    <span>
+                      <i /> General question
+                    </span>
+                    <b className="status-resolved">Resolved</b>
+                  </div>
+                </div>
+
+                <div className="saas-dashboard-export">
+                  <FileSpreadsheet size={19} />
+                  <span>Export enquiry records</span>
+                  <Download size={17} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. HOW IT WORKS */}
+        <section className="saas-section saas-steps-section">
+          <div className="saas-container">
+            <SectionHeading
+              eyebrow="SIMPLE SETUP"
+              title="Set Up Your Website AI Chatbot in Four Steps"
+              description="Get started with your website content, customise the enquiry form and add the chatbot widget to your website."
+              centered
+            />
+
+            <div className="saas-steps-grid">
+              {steps.map((step) => {
                 const Icon = step.icon;
 
                 return (
-                    <article className="saas-workflow-step" key={step.number}>
-                    <div className="saas-workflow-number">{step.number}</div>
-                    <div className="saas-workflow-icon">
-                        <Icon size={23} />
+                  <article className="saas-step-card" key={step.number}>
+                    <div className="saas-step-top">
+                      <span>{step.number}</span>
+                      <Icon size={23} />
                     </div>
                     <h3>{step.title}</h3>
                     <p>{step.description}</p>
-                    </article>
+                  </article>
                 );
-                })}
+              })}
             </div>
+
+            <div className="saas-compatibility">
+              <Code2 size={19} />
+              <span>
+                The platform provides an embed script for websites built with
+                WordPress, React or HTML.
+              </span>
             </div>
+          </div>
         </section>
 
-        {/* INTERACTIVE DEMO */}
-        <section className="saas-demo-section saas-section">
-            <div className="container saas-container">
-            <div className="saas-demo-panel">
-                <div className="saas-demo-copy">
-                <SectionLabel>SEE THE EXPERIENCE</SectionLabel>
-                <h2>
-                    A conversation
-                    <br />
-                    <span>instead of a search.</span>
-                </h2>
+        {/* 7. TRUST / SECURITY */}
+        <section className="saas-trust-section">
+          <div className="saas-container saas-trust-grid">
+            <div>
+              <span className="saas-eyebrow">SECURITY & CUSTOMISATION</span>
+              <h2>Designed to Work Alongside Your Website</h2>
+              <p>
+                The platform includes controls designed to protect your chatbot
+                setup and help it fit into your website.
+              </p>
+            </div>
+
+            <div className="saas-trust-points">
+              <div>
+                <ShieldCheck size={21} />
+                <span>
+                  <strong>Domain Whitelisting</strong>
+                  <small>Restrict the widget to authorised domains.</small>
+                </span>
+              </div>
+              <div>
+                <Database size={21} />
+                <span>
+                  <strong>Organisation-Level Data Separation</strong>
+                  <small>Separate organisation data with unique API keys.</small>
+                </span>
+              </div>
+              <div>
+                <Code2 size={21} />
+                <span>
+                  <strong>Widget Isolation</strong>
+                  <small>Shadow DOM helps reduce CSS and JavaScript conflicts.</small>
+                </span>
+              </div>
+              <div>
+                <ShieldCheck size={21} />
+                <span>
+                  <strong>Input Validation</strong>
+                  <small>Input sanitisation for dynamic form submissions.</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. PRICING */}
+        <section className="saas-section saas-pricing-section" id="saas-pricing">
+          <div className="saas-container">
+            <SectionHeading
+              eyebrow="SIMPLE SUBSCRIPTION PLANS"
+              title="Start with a 7-Day Free Trial"
+              description="Try the platform before choosing a billing duration. All paid plans include the same platform features."
+              centered
+            />
+
+            <div className="saas-trial-card">
+              <div>
+                <span className="saas-trial-label">FREE TRIAL</span>
+                <h3>7 Days Free</h3>
                 <p>
-                    Explore this illustrative chatbot interface. Select a sample
-                    question and see how a conversational experience can look
-                    on a website.
+                  Explore the AI website crawler, custom enquiry forms, lead
+                  management, exports and chatbot widget.
                 </p>
+              </div>
+              <a
+                href="/contact-us"
+                rel="noopener noreferrer"
+                className="saas-btn saas-btn-primary"
+              >
+                Start Free Trial <ArrowUpRight size={18} />
+              </a>
+            </div>
 
-                <a href={platformPdf} target="_blank" rel="noopener noreferrer" className="saas-btn saas-btn-primary">
-                    Explore Ai Chatbot
-                    <ArrowUpRight size={17} />
-                </a>
+            <div className="saas-pricing-heading">
+              <h3>Choose Your Billing Duration</h3>
+              <p>Longer billing cycles include additional savings.</p>
+            </div>
 
-                <div className="saas-demo-disclaimer">
-                    <ShieldCheck size={15} />
-                    <span>
-                    This is an illustrative UI preview, not a live chatbot
-                    connection.
-                    </span>
-                </div>
-                </div>
+            <div className="saas-pricing-grid">
+              {plans.map((plan) => (
+                <article className="saas-price-card" key={plan.name}>
+                  <h4>{plan.name}</h4>
+                  <span className="saas-plan-duration">{plan.duration}</span>
+                  <div className="saas-plan-price">{plan.price}</div>
 
-                <div className="saas-demo-window">
-                <div className="saas-demo-window-bar">
-                    <div className="saas-browser-dots">
-                    <i />
-                    <i />
-                    <i />
+                  {plan.oldPrice ? (
+                    <div className="saas-plan-discount">
+                      <del>{plan.oldPrice}</del>
+                      <span>{plan.discount}</span>
                     </div>
-                    <span>CHATBOT PREVIEW</span>
-                    <span className="saas-demo-window-status">DEMO</span>
-                </div>
-                <ChatbotPreview />
-                </div>
-            </div>
-            </div>
-        </section>
+                  ) : (
+                    <span className="saas-plan-standard">{plan.note}</span>
+                  )}
 
-        {/* USE CASES */}
-        <section className="saas-usecases-section saas-section">
-            <div className="container saas-container">
-            <div className="saas-section-heading-row">
-                <div>
-                <SectionLabel>WHERE IT FITS</SectionLabel>
-                <h2>
-                    Make your website
-                    <br />
-                    <span>more conversational.</span>
-                </h2>
-                </div>
-                <p>
-                A website-focused chatbot can help visitors explore
-                information across different types of websites.
-                </p>
-            </div>
-
-            <div className="saas-usecase-grid">
-                <article className="saas-usecase-card">
-                <div className="saas-usecase-icon">
-                    <Globe2 size={22} />
-                </div>
-                <span>01 / BUSINESS WEBSITES</span>
-                <h3>Business information</h3>
-                <p>
-                    Help visitors explore the information published on your
-                    business website.
-                </p>
-                <ArrowUpRight size={19} />
+                  <a
+                    href={PLATFORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="saas-price-link"
+                  >
+                    Get Started <ArrowUpRight size={16} />
+                  </a>
                 </article>
+              ))}
+            </div>
 
-                <article className="saas-usecase-card">
-                <div className="saas-usecase-icon">
-                    <Code2 size={22} />
-                </div>
-                <span>02 / SERVICE WEBSITES</span>
-                <h3>Service discovery</h3>
-                <p>
-                    Give visitors a conversational way to learn about the
-                    services described on your website.
-                </p>
-                <ArrowUpRight size={19} />
-                </article>
-
-                <article className="saas-usecase-card">
-                <div className="saas-usecase-icon">
-                    <MessageSquare size={22} />
-                </div>
-                <span>03 / INFORMATION WEBSITES</span>
-                <h3>Content exploration</h3>
-                <p>
-                    Make it easier for visitors to ask questions about the
-                    information your website contains.
-                </p>
-                <ArrowUpRight size={19} />
-                </article>
-            </div>
-            </div>
-        </section>
-
-        {/* CTA */}
-        <section className="saas-final-cta">
-            <div className="saas-cta-grid" />
-            <div className="container saas-container">
-            <div className="saas-cta-content">
-                <div className="saas-cta-icon">
-                <Bot size={28} />
-                <span />
-                </div>
-                <SectionLabel>START EXPLORING</SectionLabel>
-                <h2>
-                Let your website
-                <br />
-                <span>start a conversation.</span>
-                </h2>
-                <p>
-                Explore CodeTrios AI Chatbot and discover a more conversational
-                way for visitors to interact with your website content.
-                </p>
-                <div className="saas-cta-actions">
-                <a href={platformPdf} target="_blank" rel="noopener noreferrer"className="saas-btn saas-btn-primary">
-                    Explore AI Chatbot<ArrowUpRight size={17} />
-                </a>
-                <a href="/contact-us" className="saas-btn saas-btn-outline">Talk to CodeTrios<ArrowRight size={17} /></a>
-                </div>
-            </div>
-            </div>
+            <p className="saas-pricing-note">
+              All plans include the same platform features. Prices are shown in
+              INR. Please confirm applicable taxes and final billing details on
+              the platform before subscribing.
+            </p>
+          </div>
         </section>
 
         {/* FAQ */}
-        <section className="saas-faq-section saas-section">
-            <div className="container saas-container">
-            <div className="saas-faq-layout">
-                <div className="saas-faq-heading">
-                <SectionLabel>HAVE QUESTIONS?</SectionLabel>
-                <h2>
-                    Frequently
-                    <br />
-                    <span>asked questions.</span>
-                </h2>
-                <p>
-                    Learn more about the CodeTrios AI Chatbot platform.
-                </p>
-             
-                </div>
-
-                <div className="saas-faq-list">
-                {faqs.map((faq, index) => {
-                    const isOpen = openFaq === index;
-
-                    return (
-                    <div
-                        className={`saas-faq-item ${isOpen ? "active" : ""}`}
-                        key={faq.question}
-                    >
-                        <button
-                        type="button"
-                        className="saas-faq-question"
-                        onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                        aria-expanded={isOpen}
-                        >
-                        <span>
-                            <small>0{index + 1}</small>
-                            {faq.question}
-                        </span>
-                        {isOpen ? (
-                            <Minus size={18} />
-                        ) : (
-                            <Plus size={18} />
-                        )}
-                        </button>
-                        {isOpen && (
-                        <div className="saas-faq-answer">
-                            <p>{faq.answer}</p>
-                        </div>
-                        )}
-                    </div>
-                    );
-                })}
-                </div>
+        <section className="saas-section saas-faq-section" id="saas-faq">
+          <div className="saas-container saas-faq-layout">
+            <div className="saas-faq-intro">
+              <span className="saas-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+              <h2>Questions About CodeTrios AI Chatbot?</h2>
+              <p>
+                Find answers about website scanning, chatbot setup, enquiry
+                forms, lead management and subscriptions.
+              </p>
+              <a
+                href={PLATFORM_PITCH} 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="saas-text-link"
+              >
+                Visit the Platform <ArrowUpRight size={18} />
+              </a>
             </div>
+
+            <div className="saas-faq-list">
+              {faqs.map((faq) => (
+                <details className="saas-faq-item" key={faq.question}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <ChevronDown size={19} />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
             </div>
+          </div>
         </section>
-        </main>
+
+        {/* FINAL CTA */}
+        <section className="saas-final-cta">
+          <div className="saas-container">
+            <span className="saas-eyebrow">GET STARTED TODAY</span>
+            <h2>Make Every Website Conversation More Useful</h2>
+            <p>
+              Give visitors a better way to find information, submit enquiries
+              and connect with your business. Start exploring CodeTrios AI
+              Chatbot with a 7-day free trial.
+            </p>
+            <a
+              href="/contact-us"
+              rel="noopener noreferrer"
+              className="saas-btn saas-btn-primary"
+            >
+              Start Your 7-Day Free Trial
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </section>
+      </main>
     </>
   );
 }
+
+export default AIChatbotSaaS;

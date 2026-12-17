@@ -431,15 +431,8 @@ header .mainMenu ul li .subMenuMob ul{margin: 0;}
 /* Contact form */
 .related-services{position: relative;background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));backdrop-filter: blur(6px);}
 /* Laptop */
-.ourPlatForm{
-  position: relative;
-}
-.ourPlatForm h2{
-  font-family: 'BricolageGrotesque-Bold';
-    color: #fff;
-    font-size: 35px;
-    margin: 10px 0 20px;
-}
+.ourPlatForm{position: relative;}
+.ourPlatForm h2{font-family: 'BricolageGrotesque-Bold';color: #fff;font-size: 35px;margin: 10px 0 20px;}
 .boxContainer{margin-bottom: 50px;}
 .boxContainer:last-child{margin: 0;}
 .boxContainer .boxElem {border: 1px solid var(--ct-border);border-radius: 28px;background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));padding: 40px;backdrop-filter: blur(6px);display: flex;flex-wrap: wrap;color: #fff;position: relative;align-items: center;}
@@ -450,21 +443,9 @@ header .mainMenu ul li .subMenuMob ul{margin: 0;}
 .boxContainer .boxElem .techLogo {width: 20%;text-align: center;margin-bottom: 20px;padding: 10px 0;border-radius: 10px;border: 1px solid transparent;cursor: pointer;display: flex;flex-direction: column;justify-content: center;align-items: center;background: #fff;}
 .boxContainer .boxElem .techLogo h4 {font-size: 13px;margin: 10px 0 0;color: #000;font-weight: 500;}
 .boxContainer .boxElem .techLogo figure img{width: auto;max-width: 100%;height: auto;}
-.technologyApplications ul{display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 6px 0 0;
-    padding: 0;
-    list-style: none;}
-.technologyApplications ul li{padding: 5px 11px;
-    font-size: 12px;
-    font-weight: 400;
-    color: #eef7ff;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    background: color-mix(in srgb, var(--accent) 18%, rgba(4, 22, 43, 0.5));
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);}
+.technologyApplications ul{display: flex;flex-wrap: wrap;gap: 8px;margin: 6px 0 0;padding: 0;list-style: none;}
+.technologyApplications ul li{padding: 5px 11px;font-size: 12px;font-weight: 400;color: #eef7ff;border-radius: 999px;border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);background: color-mix(in srgb, var(--accent) 18%, rgba(4, 22, 43, 0.5));-webkit-backdrop-filter: blur(8px);backdrop-filter: blur(8px);}
+
 /* portfolio css */
 .portfolioPage .actionBtn .ct-secoundary-btn{display: none;}
 .projectBox{position: relative;margin-top: 30px;border-radius: 10px;padding: 0;overflow: hidden;border: 1px solid var(--ct-border);background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));}
@@ -481,20 +462,9 @@ header .mainMenu ul li .subMenuMob ul{margin: 0;}
 .WhatsAppBtn svg{width: 26px;height: 26px;}
 .WhatsAppBtn:hover {transform: scale(1.07);}
 
-.contactBox{position: relative;display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));width: 960px;max-width: 100%;margin: 0 auto;
-gap: 20px;}
-.contactBox .box{
-  border: 1px solid var(--ct-border);
-  display: flex;
-  flex-direction: column;
-  border-radius: 20px;
-  padding: 20px;
-  align-items: center;background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-}
-.contactBox .box span{
-  color: var(--ct-gray);
-  margin-bottom: 10px;
-}
+.contactBox{position: relative;display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));width: 960px;max-width: 100%;margin: 0 auto;gap: 20px;}
+.contactBox .box{border: 1px solid var(--ct-border);display: flex;flex-direction: column;border-radius: 20px;padding: 20px;align-items: center;background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));}
+.contactBox .box span{color: var(--ct-gray);margin-bottom: 10px;}
 .contactBox .box span svg{width: 40px;height: 40px;}
 .contactBox .box a, .contactBox .box p{font-size: 16px;color: var(--ct-gray);text-align: center;}
 .contactPage .contactForm{    width: 960px;max-width: 100%;margin: 50px auto 0;background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));padding: 30px;border-radius: 20px;}
