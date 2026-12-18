@@ -2,8 +2,12 @@ import { Container, Row, Col } from "react-bootstrap";
 import Logo from "../../assets/images/codetrios_logo.svg";
 import Style from "../CSS/Header.module.css";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin   } from "lucide-react";
-import { FacebookIcon, InstagramIcon, LinkedinIcon } from "../ServicesNew/SVGIcon";
+import { Mail, Phone, MapPin } from "lucide-react";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedinIcon,
+} from "../ServicesNew/SVGIcon";
 const Footer = () => {
   return (
     <footer className={Style.footer}>
@@ -12,14 +16,14 @@ const Footer = () => {
           <Col md={3}>
             <div className={Style.info}>
               <div className={Style.footerlogo}>
-              <img
-                src={`${import.meta.env.BASE_URL}codetrios_logo.svg`}
-                alt="CodeTrios Software Development Company"
-                loading="lazy"
-                decoding="async"
-                width="180"
-                height="30"
-              />
+                <img
+                  src={`${import.meta.env.BASE_URL}codetrios_logo.svg`}
+                  alt="CodeTrios Software Development Company"
+                  loading="lazy"
+                  decoding="async"
+                  width="180"
+                  height="30"
+                />
               </div>
               <p>
                 Custom Web Development, Mobile App Development, MERN Stack, SaaS
@@ -33,7 +37,7 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     aria-label="CodeTrios Facebook"
                   >
-                    <FacebookIcon  />
+                    <FacebookIcon />
                   </a>
                 </li>
                 <li>
@@ -43,7 +47,7 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     aria-label="CodeTrios Instagram"
                   >
-                    <InstagramIcon  />
+                    <InstagramIcon />
                   </a>
                 </li>
                 <li>
@@ -53,7 +57,7 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     aria-label="CodeTrios LinkedinIn"
                   >
-                    <LinkedinIcon  />
+                    <LinkedinIcon />
                   </a>
                 </li>
               </ul>
@@ -66,11 +70,31 @@ const Footer = () => {
                 <nav aria-label="Footer company navigation">
                   <ul>
                     {/* <li><Link to="/" title="Home">Home</Link></li> */}
-                    <li><Link to="/about-us" title="About">About</Link></li>
-                    <li><Link to="/services" title="Services">Services</Link></li>
-                    <li><Link to="/technologies" title="Technologies">Technologies</Link></li>
-                    <li><Link to="/portfolio" title="Portfolio">Portfolio</Link></li>
-                    <li><Link to="/contact-us" title="Contact Us">Contact</Link></li>
+                    <li>
+                      <Link to="/about-us" title="About">
+                        About
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/services" title="Services">
+                        Services
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/technologies" title="Technologies">
+                        Technologies
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/portfolio" title="Portfolio">
+                        Portfolio
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/contact-us" title="Contact Us">
+                        Contact
+                      </Link>
+                    </li>
                   </ul>
                 </nav>
               </div>
@@ -78,18 +102,67 @@ const Footer = () => {
                 <h4>Design & Experience</h4>
                 <nav aria-label="Footer services navigation">
                   <ul className={Style.boxSpace}>
-                    <li><Link to="/website-design-services" title="website design services">Website Design Services</Link></li>
-                    <li><Link to="/ui-ux-design-services" title="ui ux design services">UI/UX Design Services</Link></li>
+                    <li>
+                      <Link
+                        to="/website-design-services"
+                        title="website design services"
+                      >
+                        Website Design Services
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/ui-ux-design-services"
+                        title="ui ux design services"
+                      >
+                        UI/UX Design Services
+                      </Link>
+                    </li>
                   </ul>
                 </nav>
                 <h4>Development & Software</h4>
                 <nav aria-label="Footer services navigation">
                   <ul>
-                    <li><Link to="/web-development-services" title="web-development-services">Web Development Services</Link></li>
-                    <li><Link to="/web-application-development" title="web application development">Web Application Development</Link></li>
-                    <li><Link to="/ecommerce-development-services" title="ecommerce development services">eCommerce Development</Link></li>
-                    <li><Link to="/custom-software-solutions" title="custom software solutions">Custom Software Solutions</Link></li>
-                    <li><Link to="/ai-automation-solutions" title="AI & Automation Solutions">AI & Automation Solutions</Link></li>
+                    <li>
+                      <Link
+                        to="/web-development-services"
+                        title="web-development-services"
+                      >
+                        Web Development Services
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/web-application-development"
+                        title="web application development"
+                      >
+                        Web Application Development
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/ecommerce-development-services"
+                        title="ecommerce development services"
+                      >
+                        eCommerce Development
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/custom-software-solutions"
+                        title="custom software solutions"
+                      >
+                        Custom Software Solutions
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/ai-automation-solutions"
+                        title="AI & Automation Solutions"
+                      >
+                        AI & Automation Solutions
+                      </Link>
+                    </li>
                   </ul>
                 </nav>
               </div>
@@ -98,10 +171,35 @@ const Footer = () => {
                   <h4>Growth & Support</h4>
                   <nav aria-label="Footer services navigation">
                     <ul className={Style.boxSpace}>
-                      <li><Link to="/geo-seo-services" title="Geo & SEO Services">SEO, GEO & AEO Services</Link></li>
-                      <li><Link to="/digital-strategy-consulting" title="digital strategy consulting">Digital Strategy & Consulting</Link></li>
-                      <li><Link to="/website-maintenance-services" title="Website Maintenance Services">Website Maintenance Services</Link></li>
-                      <li><Link to="/web-hosting-services" title="web hosting services">Web Hosting Services</Link></li>
+                      <li>
+                        <Link to="/geo-seo-services" title="Geo & SEO Services">
+                          SEO, GEO & AEO Services
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          to="/digital-strategy-consulting"
+                          title="digital strategy consulting"
+                        >
+                          Digital Strategy & Consulting
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          to="/website-maintenance-services"
+                          title="Website Maintenance Services"
+                        >
+                          Website Maintenance Services
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          to="/web-hosting-services"
+                          title="web hosting services"
+                        >
+                          Web Hosting Services
+                        </Link>
+                      </li>
                     </ul>
                   </nav>
                 </div>
@@ -135,6 +233,11 @@ const Footer = () => {
           ©{new Date().getFullYear()} Codetrios. All rights reserved.
         </small>
       </div>
+      <script
+        src="https://chatbot.codetrios.com/widget.js"
+        data-api-key="org_b827519f183ff0c9635bbbbf04d43c95"
+        async
+      ></script>
     </footer>
   );
 };
