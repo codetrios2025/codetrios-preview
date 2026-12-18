@@ -7,6 +7,7 @@ import {
   FacebookIcon,
   InstagramIcon,
   LinkedinIcon,
+  ChatGPTIcon,
 } from "../ServicesNew/SVGIcon";
 const Footer = () => {
   return (
@@ -29,38 +30,52 @@ const Footer = () => {
                 Custom Web Development, Mobile App Development, MERN Stack, SaaS
                 Products, AI Automation, and Ongoing Maintenance Services.
               </p>
-              <ul>
-                <li>
-                  <a
-                    href="https://www.facebook.com/profile.php?id=61581161434863"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="CodeTrios Facebook"
-                  >
-                    <FacebookIcon />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.instagram.com/trioscode/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="CodeTrios Instagram"
-                  >
-                    <InstagramIcon />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/code-trio-90ba31385/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="CodeTrios LinkedinIn"
-                  >
-                    <LinkedinIcon />
-                  </a>
-                </li>
-              </ul>
+              <div className={Style.footerBox}>
+                <h4>Connect & Discover</h4>
+                <ul>
+                  <li>
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61581161434863"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="CodeTrios Facebook"
+                    >
+                      <FacebookIcon />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.instagram.com/trioscode/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="CodeTrios Instagram"
+                    >
+                      <InstagramIcon />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/in/code-trio-90ba31385/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="CodeTrios LinkedinIn"
+                    >
+                      <LinkedinIcon />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://chatgpt.com/b/codetrios"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Find CodeTrios on ChatGPT"
+                      title="CodeTrios on ChatGPT"
+                    >
+                      <ChatGPTIcon />
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </Col>
           <Col md={9}>
@@ -93,6 +108,16 @@ const Footer = () => {
                     <li>
                       <Link to="/contact-us" title="Contact Us">
                         Contact
+                      </Link>
+                    </li>
+                  </ul>
+                </nav>
+                <h4>Products & Platforms</h4>
+                <nav aria-label="Footer products navigation">
+                  <ul>
+                    <li>
+                      <Link to="/ai-chatbot-saas" title="AI Chatbot SaaS">
+                        AI Chatbot SaaS
                       </Link>
                     </li>
                   </ul>

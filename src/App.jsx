@@ -45,6 +45,10 @@ const WebsiteMaintenance = lazy(
 const AIAutomation = lazy(
   () => import("./Components/ServicesNew/AllServices/AIAutomation"),
 );
+// Product page
+const AIChatbotSaaS = lazy(
+  () => import("./Components/Pages/Products/AIChatbotSaaS/AIChatbotSaaS"),
+);
 // Other Pages
 const Technologies = lazy(() => import("./Components/Pages/Technologies"));
 const Portfolio = lazy(() => import("./Components/Pages/Portfolios"));
@@ -99,6 +103,9 @@ function App() {
             />
             <Route path="ai-automation-solutions" element={<AIAutomation />} />
 
+            {/* product Routes */}
+            <Route path="/ai-chatbot-saas" element={<AIChatbotSaaS />} />
+
             {/* Other Routes */}
             <Route path="/technologies" element={<Technologies />} />
             <Route path="/portfolio" element={<Portfolio />} />
@@ -111,7 +118,7 @@ function App() {
       <WhatsAppButton />
       {/* <Suspense fallback={null}>
       <Chatbot />
-    </Suspense> */}
+    </Suspense>  */}
     </>
   );
 }

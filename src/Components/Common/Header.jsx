@@ -8,11 +8,13 @@ const Header=()=>{
     const [isOPen, setIsopen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
     const [subOpen, setSubOpen] = useState(false); 
+    const [productsOpen, setProductsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const closeMenu = () => {
-    setMenuOpen(false);
-    setSubOpen(false);
-  };
+        setMenuOpen(false);
+        setSubOpen(false);
+        setProductsOpen(false);
+    };
    useEffect(() => {
     let frameId = 0;
 
@@ -159,20 +161,34 @@ const Header=()=>{
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    {/* <ul>
-                                                        <li><Link onClick={closeMenu} to="/website-design-services" title="website design services">Website Design Services</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/web-development-services" title="web-development-services">Web Development Services</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/web-application-development" title="web application development">Web Application Development</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/ui-ux-design-services" title="ui ux design services">UI/UX Design Services</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/ecommerce-development-services" title="ecommerce development services">eCommerce Development</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/custom-software-solutions" title="custom software solutions">Custom Software Solutions</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/ai-automation-solutions" title="AI & Automation Solutions">AI & Automation Solutions</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/geo-seo-services" title="Geo & SEO Services">SEO, GEO & AEO Services</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/digital-strategy-consulting" title="digital strategy consulting">Digital Strategy & Consulting</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/website-maintenance-services" title="Website Maintenance Services">Website Maintenance Services</Link></li>
-                                                        <li><Link onClick={closeMenu} to="/web-hosting-services" title="web hosting services">Web Hosting Services</Link></li>
-                                                        
-                                                    </ul> */}
+                                                </div>
+                                            </li>
+                                            <li className={Style.productsMenu}>
+                                                <Link onClick={closeMenu} to="/ai-chatbot-saas" title="AI Chatbot SaaS"><span>Products <ChevronDown className="icon" /></span></Link>
+                                                <button
+                                                    type="button"
+                                                    className="subToggle"
+                                                    aria-label="Toggle products submenu"
+                                                    aria-expanded={productsOpen}
+                                                    aria-controls="products-submenu"
+                                                    onClick={() => setProductsOpen(!productsOpen)}
+                                                >
+                                                    <ChevronDown className={productsOpen ? "rotate" : ""} />
+                                                </button>
+                                                <div id="products-submenu" className={`subMenuMob ${Style.subMenu} ${productsOpen ? "open" : ""}`}>
+                                                    <div className={Style.megaGrid}>
+                                                        <div className={Style.megaColumn}>
+                                                            {/* <div className={Style.megaColumnTitle}>
+                                                                <span className={Style.groupIcon}>
+                                                                    <CodeXml />
+                                                                </span>
+                                                                <div>AI Products</div>
+                                                            </div> */}
+                                                            <div className={Style.serviceLinks}>
+                                                                <Link onClick={closeMenu} to="/ai-chatbot-saas" title="AI Chatbot SaaS">AI Chatbot SaaS</Link>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </li>
                                             <li><Link onClick={closeMenu} to="/technologies" title="Technologies"><span>Technologies</span></Link></li>

@@ -32,6 +32,7 @@ header.headerFix .topHead{top: -100px;}
 .copyRight{position: relative;padding: 15px;text-align: center;margin-top: 0;    border-top: 1px solid rgba(87, 163, 231, 0.22);}
 .copyRight small{margin: 0;color: #fff;}
 .info ul{display:flex;align-items: center;justify-content: flex-start;}
+.info .footerBox{flex-direction: column;}
 .info ul li{margin-right: 20px;}
 .info ul li a{color: #b9d8f5;font-size: 20px;}
 .info p{margin: 10px 0;font-size: 14px;color: #b9d8f5;}
@@ -85,6 +86,9 @@ footer{padding: 60px 0 0;    background: radial-gradient(ellipse at 76% 48%, rgb
 .head ul li .subMenu li a{padding: 10px 15px;font-weight: 500;border-left: 2px solid transparent;}
 .head ul li .subMenu li a:hover{background: #0f2d5b;color: #fff;border-color: var(--brand-color);}
 .head ul li .subMenu li a:hover::before{content: none;}
+.head ul li.productsMenu .subMenu{    width: 300px;left: 0;right: auto;transform: translate(0, 0);}
+.head ul li.productsMenu .megaGrid{    gap: 0;grid-template-columns: 1fr;padding: 10px;}
+.head ul li.productsMenu .megaColumn{padding: 0;border: none;}
 }
 
 
@@ -152,6 +156,7 @@ background: linear-gradient(90deg, #8E42FF 0%, #5A63FF 45%, #18A8FF 100%);
 .megaColumnTitle .groupIcon{width: 20px;height: 20px;border-radius: 5px;background: transparent;}
 .megaColumnTitle .groupIcon svg{width: 16px;}
 .megaColumn{background: #0a2349;border-radius: 10px;padding: 15px;}
+.products-submenu .megaColumn{padding: 6px 15px;}
 .megaColumnTitle{    margin-bottom: 0;padding: 0 0;border: none;}
 .megaColumnTitle > div{color: var(--brand-color);    font-size: 14px;font-weight: 500;}
 .header .mainMenu ul li .subMenu a {

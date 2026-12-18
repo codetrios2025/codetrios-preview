@@ -370,7 +370,7 @@
     var css =
       "#ct-bot,#ct-bot *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}" +
       "#ct-bot{--a:" + CONFIG.accent + ";position:fixed;right:20px;bottom:20px;z-index:2147483000;font-size:14px;line-height:1.45;color:#1f2937}" +
-      "#ct-launch{width:58px;height:58px;border-radius:50%;border:0;background:var(--a);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .15s}" +
+      "#ct-launch{width:52px;height:52px;border-radius:50%;border:0;background:var(--a);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .15s}" +
       "#ct-launch:hover{transform:scale(1.07)}#ct-launch:focus-visible,#ct-send:focus-visible,#ct-input:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}" +
       "#ct-win{position:absolute;right:0;bottom:72px;width:370px;max-width:calc(100vw - 24px);height:540px;max-height:calc(100vh - 110px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}" +
       "#ct-bot.open #ct-win{display:flex;animation:ctin .18s ease-out}@keyframes ctin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
