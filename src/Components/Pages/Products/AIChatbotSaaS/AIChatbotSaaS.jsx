@@ -1,4 +1,4 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,7 +21,7 @@ import {
   Download,
   Code2,
   Sparkles,
-  ChevronDown,
+  ChevronDown,  ChevronLeft,ChevronRight,X,Maximize2,
 } from "lucide-react";
 
 import "./AIChatbotSaaS.css";
@@ -229,6 +229,76 @@ const breadcrumbs = [
 ];
 
 function AIChatbotSaaS() {
+  const [activeDashboardSlide, setActiveDashboardSlide] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const dashboardSlides = [
+    {
+      image: "/images/chatbot-dashboard/chatbot-screen-01.webp",
+      title: "Manage Customer Enquiries",
+      description:
+        "View customer enquiries, contact details, requirements and update lead status.",
+    },
+    {
+      image: "/images/chatbot-dashboard/chatbot-screen-02.webp",
+      title: "Train Your AI Chatbot",
+      description:
+        "Manage FAQs and Q&A content to keep your chatbot responses relevant.",
+    },
+    {
+      image: "/images/chatbot-dashboard/chatbot-screen-03.webp",
+      title: "Customise Branding & Forms",
+      description:
+        "Personalise chatbot appearance, greeting messages and enquiry form fields.",
+    },
+    {
+      image: "/images/chatbot-dashboard/chatbot-screen-04.webp",
+      title: "Easy Website Integration",
+      description:
+        "Copy your embed script and integrate the chatbot into your website.",
+    },
+    {
+      image: "/images/chatbot-dashboard/chatbot-screen-05.webp",
+      title: "Manage Your Client Portal",
+      description:
+        "Access your chatbot tools and manage your content from one dedicated dashboard.",
+    },
+  ];
+  const showPreviousSlide = () => {
+  setActiveDashboardSlide((prev) =>
+    prev === 0 ? dashboardSlides.length - 1 : prev - 1
+  );
+};
+
+const showNextSlide = () => {
+  setActiveDashboardSlide((prev) =>
+    prev === dashboardSlides.length - 1 ? 0 : prev + 1
+  );
+};
+useEffect(() => {
+  if (!isLightboxOpen) return;
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      setIsLightboxOpen(false);
+    }
+
+    if (event.key === "ArrowRight") {
+      showNextSlide();
+    }
+
+    if (event.key === "ArrowLeft") {
+      showPreviousSlide();
+    }
+  };
+
+  document.addEventListener("keydown", handleKeyDown);
+  document.body.style.overflow = "hidden";
+
+  return () => {
+    document.removeEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "";
+  };
+}, [isLightboxOpen]);
   return (
     <>
       <SEO page="ai-chatbot-saas" />
@@ -419,134 +489,267 @@ function AIChatbotSaaS() {
           </div>
         </section>
 
-        {/* 5. CLIENT PORTAL */}
-        <section className="saas-section saas-dashboard-section">
-          <div className="saas-container saas-dashboard-grid">
-            <div className="saas-dashboard-content">
-              <span className="saas-eyebrow">YOUR CLIENT PORTAL</span>
-              <h2>Keep Your Enquiries and Chatbot Content Organised</h2>
-              <p>
-                Use the CodeTrios client portal to manage incoming enquiries,
-                update your chatbot content and export records when your team
-                needs them.
-              </p>
+{/* 5. CLIENT PORTAL */}
+<section className="saas-section saas-dashboard-section">
+  <div className="saas-container saas-dashboard-grid">
 
-              <div className="saas-dashboard-list">
+    {/* LEFT CONTENT */}
+    <div className="saas-dashboard-content">
+
+      <span className="saas-eyebrow">
+        YOUR CLIENT PORTAL
+      </span>
+
+      <h2>
+        Everything You Need, In One Simple Dashboard
+      </h2>
+
+      <p>
+        Use the CodeTrios client portal to manage incoming enquiries,
+        update your chatbot content and customise your chatbot
+        from one dedicated workspace.
+      </p>
+
+      <div className="saas-dashboard-list">
+
+        <div>
+          <span className="saas-list-icon">
+            <ClipboardList size={19} />
+          </span>
+          <div>
+            <strong>Track enquiry status</strong>
+            <p>Organise leads as New, Contacted or Resolved.</p>
+          </div>
+        </div>
+
+        <div>
+          <span className="saas-list-icon">
+            <FileSpreadsheet size={19} />
+          </span>
+          <div>
+            <strong>Export leads to Excel</strong>
+            <p>Download enquiry details in .xls format.</p>
+          </div>
+        </div>
+
+        <div>
+          <span className="saas-list-icon">
+            <FileText size={19} />
+          </span>
+          <div>
+            <strong>Edit and export FAQs</strong>
+            <p>Update answers and export your Q&A content to Word.</p>
+          </div>
+        </div>
+
+        <div>
+          <span className="saas-list-icon">
+            <Palette size={19} />
+          </span>
+          <div>
+            <strong>Customise your chatbot</strong>
+            <p>Update form fields, colours, contact details and greeting.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <a
+        href={PLATFORM_PITCH}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="saas-text-link"
+      >
+        Explore the Platform <ArrowUpRight size={18} />
+      </a>
+
+    </div>
+
+    {/* RIGHT SIDE - ACTUAL DASHBOARD SCREENSHOTS */}
+    <div className="saas-dashboard-visual">
+
+      <div className="saas-screenshot-slider">
+
+        <div className="saas-screenshot-topbar">
+          <span className="saas-preview-label">
+            <span className="saas-preview-dot" />
+            CLIENT PORTAL PREVIEW
+          </span>
+
+          <span className="saas-preview-count">
+            {String(activeDashboardSlide + 1).padStart(2, "0")} / 05
+          </span>
+        </div>
+
+        <div className="saas-screenshot-frame">
+          <img
+            key={dashboardSlides[activeDashboardSlide].image}
+            src={dashboardSlides[activeDashboardSlide].image}
+            alt={dashboardSlides[activeDashboardSlide].title}
+            className="saas-dashboard-screenshot"
+            loading="lazy"
+            onClick={() => setIsLightboxOpen(true)}
+            title="Click to view full screenshot"
+          />
+
+          <button
+            type="button"
+            className="saas-zoom-button"
+            onClick={() => setIsLightboxOpen(true)}
+            aria-label="View screenshot in full size"
+          >
+            <Maximize2 size={17} />
+          </button>
+
+          <button
+            type="button"
+            className="saas-slider-arrow saas-slider-prev"
+            onClick={showPreviousSlide}
+            aria-label="Previous dashboard screenshot"
+          >
+            <ChevronLeft size={21} />
+          </button>
+
+          <button
+            type="button"
+            className="saas-slider-arrow saas-slider-next"
+            onClick={showNextSlide}
+            aria-label="Next dashboard screenshot"
+          >
+            <ChevronRight size={21} />
+          </button>
+        </div>
+
+        <div className="saas-screenshot-caption">
+          <div>
+            <span className="saas-slide-step">
+              STEP {String(activeDashboardSlide + 1).padStart(2, "0")}
+            </span>
+
+            <h3>
+              {dashboardSlides[activeDashboardSlide].title}
+            </h3>
+
+            <p>
+              {dashboardSlides[activeDashboardSlide].description}
+            </p>
+          </div>
+        </div>
+
+        <div
+          className="saas-slider-dots"
+          aria-label="Choose dashboard screenshot"
+        >
+          {dashboardSlides.map((slide, index) => (
+            <button
+              key={slide.image}
+              type="button"
+              className={
+                activeDashboardSlide === index ? "active" : ""
+              }
+              onClick={() => setActiveDashboardSlide(index)}
+              aria-label={`Show screenshot ${index + 1}`}
+              aria-current={
+                activeDashboardSlide === index ? "true" : undefined
+              }
+            />
+          ))}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+     {/* FULL SCREEN SCREENSHOT PREVIEW */}
+        {isLightboxOpen && (
+          <div
+            className="saas-lightbox"
+            onClick={() => setIsLightboxOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Client portal screenshot preview"
+          >
+            <div
+              className="saas-lightbox-content"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* TOP BAR */}
+              <div className="saas-lightbox-header">
                 <div>
-                  <span className="saas-list-icon">
-                    <ClipboardList size={19} />
-                  </span>
-                  <div>
-                    <strong>Track enquiry status</strong>
-                    <p>Organise leads as New, Contacted or Resolved.</p>
-                  </div>
+                  <span>CLIENT PORTAL PREVIEW</span>
+                  <h3>
+                    {dashboardSlides[activeDashboardSlide].title}
+                  </h3>
                 </div>
 
-                <div>
-                  <span className="saas-list-icon">
-                    <FileSpreadsheet size={19} />
-                  </span>
-                  <div>
-                    <strong>Export leads to Excel</strong>
-                    <p>Download enquiry details in .xls format.</p>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="saas-list-icon">
-                    <FileText size={19} />
-                  </span>
-                  <div>
-                    <strong>Edit and export FAQs</strong>
-                    <p>Update answers and export your Q&A content to Word.</p>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="saas-list-icon">
-                    <Palette size={19} />
-                  </span>
-                  <div>
-                    <strong>Customise your chatbot</strong>
-                    <p>Update form fields, colours, contact details and greeting.</p>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsLightboxOpen(false)}
+                  aria-label="Close preview"
+                  className="saas-lightbox-close"
+                >
+                  <X size={23} />
+                </button>
               </div>
 
-              <a
-                href={PLATFORM_PITCH} 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="saas-text-link"
-              >
-                Explore the Platform <ArrowUpRight size={18} />
-              </a>
-            </div>
+              {/* LARGE IMAGE */}
+              <div className="saas-lightbox-image-wrap">
+                <button
+                  type="button"
+                  className="saas-lightbox-arrow saas-lightbox-prev"
+                  onClick={showPreviousSlide}
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={27} />
+                </button>
 
-            <div className="saas-dashboard-visual">
-              <div className="saas-dashboard-mock">
-                <div className="saas-dashboard-header">
-                  <div>
-                    <span className="saas-dashboard-kicker">OVERVIEW</span>
-                    <h3>Enquiry Management</h3>
-                  </div>
-                  <span className="saas-dashboard-menu">
-                    <Settings2 size={18} />
-                  </span>
-                </div>
+                <img
+                  key={dashboardSlides[activeDashboardSlide].image}
+                  src={dashboardSlides[activeDashboardSlide].image}
+                  alt={dashboardSlides[activeDashboardSlide].title}
+                  className="saas-lightbox-image"
+                />
 
-                <div className="saas-dashboard-stats">
-                  <div>
-                    <small>New</small>
-                    <strong>Enquiries</strong>
-                    <span className="saas-stat-dot blue" />
-                  </div>
-                  <div>
-                    <small>In progress</small>
-                    <strong>Contacted</strong>
-                    <span className="saas-stat-dot orange" />
-                  </div>
-                  <div>
-                    <small>Completed</small>
-                    <strong>Resolved</strong>
-                    <span className="saas-stat-dot green" />
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  className="saas-lightbox-arrow saas-lightbox-next"
+                  onClick={showNextSlide}
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={27} />
+                </button>
+              </div>
 
-                <div className="saas-dashboard-table">
-                  <div className="saas-table-heading">
-                    <span>Enquiry</span>
-                    <span>Status</span>
-                  </div>
-                  <div className="saas-table-row">
-                    <span>
-                      <i /> Website enquiry
-                    </span>
-                    <b className="status-new">New</b>
-                  </div>
-                  <div className="saas-table-row">
-                    <span>
-                      <i /> Service enquiry
-                    </span>
-                    <b className="status-contacted">Contacted</b>
-                  </div>
-                  <div className="saas-table-row">
-                    <span>
-                      <i /> General question
-                    </span>
-                    <b className="status-resolved">Resolved</b>
-                  </div>
-                </div>
+              {/* FOOTER */}
+              <div className="saas-lightbox-footer">
+                <p>
+                  {dashboardSlides[activeDashboardSlide].description}
+                </p>
 
-                <div className="saas-dashboard-export">
-                  <FileSpreadsheet size={19} />
-                  <span>Export enquiry records</span>
-                  <Download size={17} />
-                </div>
+                <span>
+                  {activeDashboardSlide + 1} / {dashboardSlides.length}
+                </span>
+              </div>
+
+              {/* NAVIGATION DOTS */}
+              <div className="saas-lightbox-dots">
+                {dashboardSlides.map((slide, index) => (
+                  <button
+                    key={slide.image}
+                    type="button"
+                    className={
+                      activeDashboardSlide === index ? "active" : ""
+                    }
+                    onClick={() => setActiveDashboardSlide(index)}
+                    aria-label={`View screenshot ${index + 1}`}
+                  />
+                ))}
               </div>
             </div>
           </div>
-        </section>
+        )}
+</section>
 
         {/* 6. HOW IT WORKS */}
         <section className="saas-section saas-steps-section">
@@ -680,8 +883,7 @@ function AIChatbotSaaS() {
                   )}
 
                   <a
-                    href={PLATFORM_URL}
-                    target="_blank"
+                    href="/contact-us"
                     rel="noopener noreferrer"
                     className="saas-price-link"
                   >
@@ -754,6 +956,9 @@ function AIChatbotSaaS() {
           </div>
         </section>
       </main>
+
+     
+
     </>
   );
 }
