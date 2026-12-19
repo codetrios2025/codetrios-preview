@@ -944,6 +944,221 @@
 }
 
 /* =========================================
+   CLIENT PORTAL - SCREENSHOT SLIDER
+========================================= */
+
+.ai-saas-page .saas-dashboard-visual {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3eaf4;
+  border-radius: 23px;
+  background: linear-gradient(140deg, #e9f0ff, #f8fbff);
+}
+
+.ai-saas-page .saas-screenshot-slider {
+  overflow: hidden;
+  padding: 15px;
+  border: 1px solid #e7ecf4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 25px 65px rgba(35, 61, 104, 0.10);
+}
+
+.ai-saas-page .saas-screenshot-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ai-saas-page .saas-preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #526077;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ai-saas-page .saas-preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #20b889;
+}
+
+.ai-saas-page .saas-preview-count {
+  color: #8290a7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ai-saas-page .saas-screenshot-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #f5f8fc;
+  aspect-ratio: 16 / 10;
+}
+
+.ai-saas-page .saas-dashboard-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  animation: saasScreenshotFade 0.35s ease;
+}
+
+@keyframes saasScreenshotFade {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ai-saas-page .saas-slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: #24334c;
+  border: 1px solid #e4eaf3;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 15px rgba(20, 40, 75, 0.12);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all 0.2s ease;
+}
+
+.ai-saas-page .saas-slider-arrow:hover {
+  color: #fff;
+  border-color: #2864f0;
+  background: #2864f0;
+}
+
+.ai-saas-page .saas-slider-prev {
+  left: 12px;
+}
+
+.ai-saas-page .saas-slider-next {
+  right: 12px;
+}
+
+.ai-saas-page .saas-screenshot-caption {
+  padding: 18px 3px 8px;
+}
+
+.ai-saas-page .saas-slide-step {
+  color: #2864f0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.ai-saas-page .saas-screenshot-caption h3 {
+  margin: 6px 0;
+  color: #17243b;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-screenshot-caption p {
+  margin: 0;
+  color: #68758a;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ai-saas-page .saas-slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0 3px;
+}
+
+.ai-saas-page .saas-slider-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #d5deed;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ai-saas-page .saas-slider-dots button.active {
+  width: 25px;
+  background: #2864f0;
+}
+
+@media (max-width: 991px) {
+  .ai-saas-page .saas-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ai-saas-page .saas-dashboard-content h2 {
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ai-saas-page .saas-dashboard-visual {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .ai-saas-page .saas-screenshot-slider {
+    padding: 10px;
+  }
+
+  .ai-saas-page .saas-screenshot-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ai-saas-page .saas-slider-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ai-saas-page .saas-slider-prev {
+    left: 7px;
+  }
+
+  .ai-saas-page .saas-slider-next {
+    right: 7px;
+  }
+
+  .ai-saas-page .saas-screenshot-caption h3 {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-saas-page .saas-dashboard-screenshot {
+    animation: none;
+  }
+
+  .ai-saas-page .saas-slider-arrow,
+  .ai-saas-page .saas-slider-dots button {
+    transition: none;
+  }
+}
+
+/* =========================================
    6. HOW IT WORKS
 ========================================= */
 
@@ -1665,5 +1880,270 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   CLIENT PORTAL SCREENSHOT LIGHTBOX
+========================================= */
+
+.ai-saas-page .saas-screenshot-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ai-saas-page .saas-dashboard-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.ai-saas-page .saas-dashboard-screenshot:hover {
+  transform: scale(1.015);
+}
+
+.ai-saas-page .saas-zoom-button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: rgba(10, 20, 40, 0.8);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* LIGHTBOX OVERLAY */
+
+.ai-saas-page .saas-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgb(3 9 22 / 79%);
+  backdrop-filter: blur(3px);
+}
+
+/* LIGHTBOX CONTAINER */
+
+.ai-saas-page .saas-lightbox-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, 100%);
+  max-height: 92vh;
+  padding: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 18px;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+}
+
+/* HEADER */
+
+.ai-saas-page .saas-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9edf4;
+}
+
+.ai-saas-page .saas-lightbox-header span {
+  color: #2864f0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.ai-saas-page .saas-lightbox-header h3 {
+  margin: 5px 0 0;
+  color: #17243b;
+  font-size: 19px;
+}
+
+.ai-saas-page .saas-lightbox-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #27364d;
+  background: #f0f3f8;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ai-saas-page .saas-lightbox-close:hover {
+  color: #fff;
+  background: #2864f0;
+}
+
+/* IMAGE AREA */
+
+.ai-saas-page .saas-lightbox-image-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  flex: 1;
+  padding: 20px 55px;
+  overflow: hidden;
+}
+
+.ai-saas-page .saas-lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+/* PREVIOUS / NEXT */
+
+.ai-saas-page .saas-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: #2864f0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.ai-saas-page .saas-lightbox-arrow:hover {
+  background: #174bc4;
+}
+
+.ai-saas-page .saas-lightbox-prev {
+  left: 5px;
+}
+
+.ai-saas-page .saas-lightbox-next {
+  right: 5px;
+}
+
+/* FOOTER */
+
+.ai-saas-page .saas-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #e9edf4;
+}
+
+.ai-saas-page .saas-lightbox-footer p {
+  margin: 0;
+  color: #68758a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-saas-page .saas-lightbox-footer span {
+  flex: 0 0 auto;
+  color: #2864f0;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* DOTS */
+
+.ai-saas-page .saas-lightbox-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.ai-saas-page .saas-lightbox-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: #cbd5e1;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-saas-page .saas-lightbox-dots button.active {
+  width: 25px;
+  background: #2864f0;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .ai-saas-page .saas-lightbox {
+    padding: 10px;
+  }
+
+  .ai-saas-page .saas-lightbox-content {
+    max-height: 94vh;
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .ai-saas-page .saas-lightbox-header h3 {
+    font-size: 15px;
+  }
+
+  .ai-saas-page .saas-lightbox-image-wrap {
+    padding: 15px 35px;
+  }
+
+  .ai-saas-page .saas-lightbox-image {
+    max-height: 58vh;
+  }
+
+  .ai-saas-page .saas-lightbox-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ai-saas-page .saas-lightbox-prev {
+    left: 0;
+  }
+
+  .ai-saas-page .saas-lightbox-next {
+    right: 0;
+  }
+
+  .ai-saas-page .saas-lightbox-footer {
+    align-items: flex-start;
+  }
+
+  .ai-saas-page .saas-lightbox-footer p {
+    font-size: 11px;
   }
 }
