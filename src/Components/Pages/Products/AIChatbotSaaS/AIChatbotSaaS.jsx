@@ -233,31 +233,31 @@ function AIChatbotSaaS() {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const dashboardSlides = [
     {
-      image: "/images/chatbot-dashboard/chatbot-screen-01.jpg",
+      image: "/images/chatbot-dashboard/chatbot-screen-01.webp",
       title: "Manage Customer Enquiries",
       description:
         "View customer enquiries, contact details, requirements and update lead status.",
     },
     {
-      image: "/images/chatbot-dashboard/chatbot-screen-02.jpg",
+      image: "/images/chatbot-dashboard/chatbot-screen-02.webp",
       title: "Train Your AI Chatbot",
       description:
         "Manage FAQs and Q&A content to keep your chatbot responses relevant.",
     },
     {
-      image: "/images/chatbot-dashboard/chatbot-screen-03.jpg",
+      image: "/images/chatbot-dashboard/chatbot-screen-03.webp",
       title: "Customise Branding & Forms",
       description:
         "Personalise chatbot appearance, greeting messages and enquiry form fields.",
     },
     {
-      image: "/images/chatbot-dashboard/chatbot-screen-04.jpg",
+      image: "/images/chatbot-dashboard/chatbot-screen-04.webp",
       title: "Easy Website Integration",
       description:
         "Copy your embed script and integrate the chatbot into your website.",
     },
     {
-      image: "/images/chatbot-dashboard/chatbot-screen-05.jpg",
+      image: "/images/chatbot-dashboard/chatbot-screen-05.webp",
       title: "Manage Your Client Portal",
       description:
         "Access your chatbot tools and manage your content from one dedicated dashboard.",
