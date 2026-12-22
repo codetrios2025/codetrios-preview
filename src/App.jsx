@@ -52,7 +52,7 @@ function App() {
           <Route path="/web-hosting-services" element={<WebHosting />} />
           <Route path="/geo-seo-services" element={<GeoSeoServices />} />
           <Route path="/website-maintenance-services" element={<WebsiteMaintenance />} />
-          <Route path="ai-automation-solutions" element={<AIAutomation />}/>
+          <Route path="/ai-automation-solutions" element={<AIAutomation />}/>
           
           {/* product Routes */}
           <Route path="/ai-chatbot-saas" element={<AIChatbotSaaS />}/>

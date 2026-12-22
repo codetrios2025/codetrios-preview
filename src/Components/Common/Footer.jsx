@@ -35,7 +35,7 @@ const Footer = () => {
                   <a href="https://www.instagram.com/trioscode/" target="_blank" rel="noopener noreferrer" aria-label="CodeTrios Instagram"><InstagramIcon  /></a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/in/code-trio-90ba31385/" target="_blank" rel="noopener noreferrer" aria-label="CodeTrios LinkedinIn"><LinkedinIcon  /></a>
+                  <a href="https://www.linkedin.com/in/code-trios-367113458/" target="_blank" rel="noopener noreferrer" aria-label="CodeTrios LinkedinIn"><LinkedinIcon  /></a>
                   </li>
                   <li>
                     <a href="https://chatgpt.com/b/codetrios" target="_blank" rel="noopener noreferrer" aria-label="Find CodeTrios on ChatGPT" title="CodeTrios on ChatGPT">
