@@ -24,7 +24,6 @@ import {
   ChevronDown,  ChevronLeft,ChevronRight,X,Maximize2,
 } from "lucide-react";
 
-import "./AIChatbotSaaS.css";
 
 import PLATFORM_PITCH from '../../../../assets/pdf/ai-chatbot-platform-pitch.pdf'
 import SEO from "../../../SEO/websiteMeta";

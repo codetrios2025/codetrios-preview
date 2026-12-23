@@ -724,3 +724,2153 @@ background: #f0f0f0;
   .technology-expertise__link svg {transition: none;}
 }
 
+/* product page chatbot css */
+/* =========================================
+   CODETRIOS AI CHATBOT SAAS LANDING PAGE
+   All styles are scoped to .ai-saas-page
+========================================= */
+
+.ai-saas-page {
+  --saas-bg: #070d1b;
+  --saas-bg-soft: #0b1427;
+  --saas-card: #101c32;
+  --saas-blue: #2864f0;
+  --saas-cyan: #35d5ed;
+  --saas-green: #19b88a;
+  --saas-text: #f5f8ff;
+  --saas-muted: #a7b3c8;
+  --saas-dark-text: #101a2c;
+  --saas-body-text: #586579;
+  --saas-light-bg: #f5f8fc;
+  --saas-border: rgba(148, 163, 184, 0.2);
+
+  position: relative;
+  overflow: hidden;
+  color: var(--saas-text);
+  background: #fff;
+  font-family: inherit;
+}
+
+.ai-saas-page *,
+.ai-saas-page *::before,
+.ai-saas-page *::after {
+  box-sizing: border-box;
+}
+
+.ai-saas-page a {
+  text-decoration: none;
+}
+
+.ai-saas-page button,
+.ai-saas-page a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ai-saas-page .saas-container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.ai-saas-page .saas-section {
+  padding: 100px 0;
+}
+
+.ai-saas-page .saas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #32c9b1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.ai-saas-page .saas-section-heading {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.ai-saas-page .saas-section-heading.is-centered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ai-saas-page .saas-section-heading h2,
+.ai-saas-page .saas-dashboard-content h2,
+.ai-saas-page .saas-trust-grid h2,
+.ai-saas-page .saas-faq-intro h2 {
+  margin: 14px 0 15px;
+  color: var(--saas-dark-text);
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.16;
+}
+
+.ai-saas-page .saas-section-heading p,
+.ai-saas-page .saas-dashboard-content > p,
+.ai-saas-page .saas-trust-grid > div:first-child > p,
+.ai-saas-page .saas-faq-intro > p {
+  margin: 0;
+  color: var(--saas-body-text);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Buttons */
+
+.ai-saas-page .saas-btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-saas-page .saas-btn:hover {
+  transform: translateY(-3px);
+}
+
+.ai-saas-page .saas-btn-primary {
+  color: #fff;
+  background: linear-gradient(110deg, #2864f0, #247eea);
+  box-shadow: 0 10px 28px rgba(40, 100, 240, 0.25);
+}
+
+.ai-saas-page .saas-btn-primary:hover {
+  color: #fff;
+  background: linear-gradient(110deg, #1d55da, #176fd8);
+  box-shadow: 0 14px 34px rgba(40, 100, 240, 0.35);
+}
+
+.ai-saas-page .saas-btn-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.ai-saas-page .saas-btn-outline:hover {
+  color: #fff;
+  border-color: var(--saas-cyan);
+  background: rgba(53, 213, 237, 0.08);
+}
+
+/* =========================================
+   1. HERO
+========================================= */
+
+.ai-saas-page .saas-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 170px 0 105px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 75% 35%,
+      rgba(35, 91, 201, 0.19),
+      transparent 32%
+    ),
+    linear-gradient(125deg, #070d1b 0%, #0b1427 58%, #0b1a32 100%);
+}
+
+.ai-saas-page .saas-hero-glow {
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.ai-saas-page .saas-hero-glow-one {
+  top: -190px;
+  right: 12%;
+  background: rgba(40, 100, 240, 0.22);
+}
+
+.ai-saas-page .saas-hero-glow-two {
+  right: -170px;
+  bottom: -190px;
+  background: rgba(53, 213, 237, 0.14);
+}
+
+.ai-saas-page .saas-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.ai-saas-page .saas-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.ai-saas-page .saas-hero-content h1 {
+  margin: 22px 0 22px;
+  color: #f7f9ff;
+  font-size: clamp(42px, 5.4vw, 65px);
+  font-weight: 800;
+  letter-spacing: -2.6px;
+  line-height: 1.09;
+}
+
+.ai-saas-page .saas-hero-content h1 span {
+  display: block;
+  color: #56c9f2;
+}
+
+.ai-saas-page .saas-hero-description {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #aab7cc;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.ai-saas-page .saas-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 32px;    justify-content: center;
+}
+
+.ai-saas-page .saas-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;    justify-content: center;
+}
+
+.ai-saas-page .saas-hero-points span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c5d1e2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-saas-page .saas-hero-points svg {
+  color: #36d2a4;
+}
+
+/* Hero preview */
+
+.ai-saas-page .saas-hero-visual {
+  position: relative;
+  max-width: 510px;
+  width: 100%;
+  margin-left: auto;
+  padding: 22px 10px 35px;
+}
+
+.ai-saas-page .saas-preview-window {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: #f7f9fd;
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.35),
+    0 0 55px rgba(40, 100, 240, 0.1);
+  transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+}
+
+.ai-saas-page .saas-preview-topbar {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 17px;
+  color: #29364c;
+  border-bottom: 1px solid #e6eaf1;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.ai-saas-page .saas-window-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4dbe6;
+}
+
+.ai-saas-page .saas-window-dots i:first-child {
+  background: #fa7b7b;
+}
+
+.ai-saas-page .saas-window-dots i:nth-child(2) {
+  background: #f5c15e;
+}
+
+.ai-saas-page .saas-window-dots i:nth-child(3) {
+  background: #4dc99a;
+}
+
+.ai-saas-page .saas-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ai-saas-page .saas-live-label i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #24bc88;
+}
+
+.ai-saas-page .saas-chat-body {
+  padding: 22px;
+  color: #1c2b42;
+}
+
+.ai-saas-page .saas-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.ai-saas-page .saas-bot-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2864f0, #32b9e8);
+}
+
+.ai-saas-page .saas-chat-brand strong,
+.ai-saas-page .saas-chat-brand small {
+  display: block;
+}
+
+.ai-saas-page .saas-chat-brand strong {
+  font-size: 13px;
+}
+
+.ai-saas-page .saas-chat-brand small {
+  margin-top: 3px;
+  color: #8491a5;
+  font-size: 10px;
+}
+
+.ai-saas-page .saas-chat-message {
+  width: fit-content;
+  max-width: 88%;
+  margin-top: 17px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ai-saas-page .saas-chat-bot {
+  color: #35445b;
+  border: 1px solid #e5eaf2;
+  background: #fff;
+  border-top-left-radius: 4px;
+}
+
+.ai-saas-page .saas-chat-user {
+  margin-left: auto;
+  color: #fff;
+  background: #2864f0;
+  border-top-right-radius: 4px;
+}
+
+.ai-saas-page .saas-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.ai-saas-page .saas-chat-suggestions span {
+  padding: 8px 10px;
+  color: #2864f0;
+  border: 1px solid #d5e2ff;
+  border-radius: 7px;
+  background: #f4f7ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ai-saas-page .saas-chat-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 21px;
+  padding: 8px 9px 8px 13px;
+  color: #9aa6b8;
+  border: 1px solid #e1e7f0;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 11px;
+}
+
+.ai-saas-page .saas-chat-input div {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border-radius: 7px;
+  background: #2864f0;
+}
+
+.ai-saas-page .saas-floating-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.ai-saas-page .saas-floating-lead {
+  right: -18px;
+  bottom: 76px;
+}
+
+.ai-saas-page .saas-floating-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #2864f0;
+  border-radius: 9px;
+  background: #eaf1ff;
+}
+
+.ai-saas-page .saas-floating-card strong,
+.ai-saas-page .saas-floating-card small {
+  display: block;
+  color: #1a2940;
+}
+
+.ai-saas-page .saas-floating-card strong {
+  font-size: 11px;
+}
+
+.ai-saas-page .saas-floating-card small {
+  margin-top: 3px;
+  color: #8491a5;
+  font-size: 9px;
+}
+
+.ai-saas-page .saas-success-icon {
+  color: #19b88a;
+}
+
+.ai-saas-page .saas-floating-ai {
+  top: 0;
+  left: -20px;
+  color: #2864f0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ai-saas-page .saas-visual-note {
+  display: block;
+  margin-top: 12px;
+  color: #8492a9;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =========================================
+   2. PROBLEM / SOLUTION
+========================================= */
+
+.ai-saas-page .saas-problem-section {
+  background: #fff;
+}
+
+.ai-saas-page .saas-problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ai-saas-page .saas-problem-card {
+  padding: 34px;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.ai-saas-page .saas-problem-highlight {
+  border-color: #cbdcff;
+  background: linear-gradient(140deg, #f5f8ff, #fff);
+  box-shadow: 0 14px 40px rgba(40, 100, 240, 0.07);
+}
+
+.ai-saas-page .saas-card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 13px;
+}
+
+.ai-saas-page .saas-icon-red {
+  color: #db5555;
+  background: #fff0f0;
+}
+
+.ai-saas-page .saas-icon-blue {
+  color: #2864f0;
+  background: #eaf1ff;
+}
+
+.ai-saas-page .saas-problem-card h3 {
+  margin: 0 0 18px;
+  color: #15223a;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-problem-card ul {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding-left: 19px;
+  color: #586579;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* =========================================
+   3. FEATURES
+========================================= */
+
+.ai-saas-page .saas-features-section {
+  background: #f5f8fc;
+}
+
+.ai-saas-page .saas-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.ai-saas-page .saas-feature-card {
+  min-height: 220px;
+  padding: 27px;
+  border: 1px solid #e6ebf3;
+  border-radius: 16px;
+  background: #fff;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-saas-page .saas-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #c5d8ff;
+  box-shadow: 0 16px 35px rgba(26, 55, 105, 0.08);
+}
+
+.ai-saas-page .saas-feature-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 19px;
+  color: #2864f0;
+  border-radius: 13px;
+  background: #edf3ff;
+}
+
+.ai-saas-page .saas-feature-card h3 {
+  margin: 0 0 10px;
+  color: #14213a;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-feature-card p {
+  margin: 0;
+  color: #647187;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* =========================================
+   4. INDUSTRY FORMS
+========================================= */
+
+.ai-saas-page .saas-industry-section {
+  background: #fff;
+}
+
+.ai-saas-page .saas-industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ai-saas-page .saas-industry-card {
+  padding: 30px;
+  border: 1px solid #e3eaf3;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(25, 46, 78, 0.035);
+}
+
+.ai-saas-page .saas-industry-card:nth-child(1) {
+  background: linear-gradient(145deg, #f0f5ff, #fff);
+}
+
+.ai-saas-page .saas-industry-card:nth-child(2) {
+  background: linear-gradient(145deg, #f5f7fb, #fff);
+}
+
+.ai-saas-page .saas-industry-card:nth-child(3) {
+  background: linear-gradient(145deg, #effbf6, #fff);
+}
+
+.ai-saas-page .saas-industry-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  color: #2864f0;
+  border-radius: 13px;
+  background: #e0eaff;
+}
+
+.ai-saas-page .saas-industry-card:nth-child(3) .saas-industry-icon {
+  color: #159d78;
+  background: #d9f7eb;
+}
+
+.ai-saas-page .saas-industry-card h3 {
+  margin: 0 0 12px;
+  color: #17243b;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-industry-card > p {
+  min-height: 95px;
+  margin: 0;
+  color: #657187;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.ai-saas-page .saas-industry-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 17px 0 0;
+  border-top: 1px solid rgba(100, 116, 139, 0.15);
+  list-style: none;
+}
+
+.ai-saas-page .saas-industry-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #46556c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-saas-page .saas-industry-card li svg {
+  flex: 0 0 auto;
+  color: #1aaf83;
+}
+
+.ai-saas-page .saas-industry-note {
+  margin: 25px 0 0;
+  color: #758197;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================
+   5. CLIENT PORTAL
+========================================= */
+
+.ai-saas-page .saas-dashboard-section {
+  overflow: hidden;
+  background: #f5f8fc;
+}
+
+.ai-saas-page .saas-dashboard-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.ai-saas-page .saas-dashboard-content h2 {
+  max-width: 540px;
+}
+
+.ai-saas-page .saas-dashboard-list {
+  display: grid;
+  gap: 19px;
+  margin-top: 30px;
+}
+
+.ai-saas-page .saas-dashboard-list > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.ai-saas-page .saas-list-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #2864f0;
+  border-radius: 11px;
+  background: #e7efff;
+}
+
+.ai-saas-page .saas-dashboard-list strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #17243b;
+  font-size: 14px;
+}
+
+.ai-saas-page .saas-dashboard-list p {
+  margin: 0;
+  color: #68758a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-saas-page .saas-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 27px;
+  color: #2864f0;
+  font-size: 14px;
+  font-weight: 750;
+  transition: gap 0.2s ease;
+}
+
+.ai-saas-page .saas-text-link:hover {
+  gap: 13px;
+  color: #174bc4;
+}
+
+.ai-saas-page .saas-dashboard-visual {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e3eaf4;
+  border-radius: 23px;
+  background: linear-gradient(140deg, #e9f0ff, #f8fbff);
+}
+
+.ai-saas-page .saas-dashboard-mock {
+  padding: 25px;
+  border: 1px solid #e7ecf4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 25px 65px rgba(35, 61, 104, 0.11);
+}
+
+.ai-saas-page .saas-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-saas-page .saas-dashboard-kicker {
+  color: #8290a7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ai-saas-page .saas-dashboard-header h3 {
+  margin: 5px 0 0;
+  color: #182640;
+  font-size: 17px;
+}
+
+.ai-saas-page .saas-dashboard-menu {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  border-radius: 9px;
+  background: #f2f5fa;
+}
+
+.ai-saas-page .saas-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ai-saas-page .saas-dashboard-stats > div {
+  position: relative;
+  padding: 13px;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.ai-saas-page .saas-dashboard-stats small,
+.ai-saas-page .saas-dashboard-stats strong {
+  display: block;
+}
+
+.ai-saas-page .saas-dashboard-stats small {
+  color: #8290a5;
+  font-size: 9px;
+}
+
+.ai-saas-page .saas-dashboard-stats strong {
+  margin-top: 5px;
+  color: #263750;
+  font-size: 10px;
+}
+
+.ai-saas-page .saas-stat-dot {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ai-saas-page .saas-stat-dot.blue {
+  background: #2864f0;
+}
+
+.ai-saas-page .saas-stat-dot.orange {
+  background: #f2a84c;
+}
+
+.ai-saas-page .saas-stat-dot.green {
+  background: #20b889;
+}
+
+.ai-saas-page .saas-dashboard-table {
+  margin-top: 24px;
+}
+
+.ai-saas-page .saas-table-heading,
+.ai-saas-page .saas-table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 10px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.ai-saas-page .saas-table-heading {
+  color: #8a96a9;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ai-saas-page .saas-table-row > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #526077;
+  font-size: 10px;
+}
+
+.ai-saas-page .saas-table-row > span i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8ca8ed;
+}
+
+.ai-saas-page .saas-table-row b {
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ai-saas-page .status-new {
+  color: #2864f0;
+  background: #eaf1ff;
+}
+
+.ai-saas-page .status-contacted {
+  color: #b7791f;
+  background: #fff6e4;
+}
+
+.ai-saas-page .status-resolved {
+  color: #13845f;
+  background: #e6f8f0;
+}
+
+.ai-saas-page .saas-dashboard-export {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 13px;
+  color: #287b63;
+  border: 1px solid #cceee2;
+  border-radius: 9px;
+  background: #f0fbf6;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-dashboard-export svg:last-child {
+  margin-left: auto;
+}
+
+/* =========================================
+   CLIENT PORTAL - SCREENSHOT SLIDER
+========================================= */
+
+.ai-saas-page .saas-dashboard-visual {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3eaf4;
+  border-radius: 23px;
+  background: linear-gradient(140deg, #e9f0ff, #f8fbff);
+}
+
+.ai-saas-page .saas-screenshot-slider {
+  overflow: hidden;
+  padding: 15px;
+  border: 1px solid #e7ecf4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 25px 65px rgba(35, 61, 104, 0.10);
+}
+
+.ai-saas-page .saas-screenshot-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ai-saas-page .saas-preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #526077;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ai-saas-page .saas-preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #20b889;
+}
+
+.ai-saas-page .saas-preview-count {
+  color: #8290a7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ai-saas-page .saas-screenshot-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #f5f8fc;
+  aspect-ratio: 16 / 10;
+}
+
+.ai-saas-page .saas-dashboard-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  animation: saasScreenshotFade 0.35s ease;
+}
+
+@keyframes saasScreenshotFade {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ai-saas-page .saas-slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: #24334c;
+  border: 1px solid #e4eaf3;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 15px rgba(20, 40, 75, 0.12);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all 0.2s ease;
+}
+
+.ai-saas-page .saas-slider-arrow:hover {
+  color: #fff;
+  border-color: #2864f0;
+  background: #2864f0;
+}
+
+.ai-saas-page .saas-slider-prev {
+  left: 12px;
+}
+
+.ai-saas-page .saas-slider-next {
+  right: 12px;
+}
+
+.ai-saas-page .saas-screenshot-caption {
+  padding: 18px 3px 8px;
+}
+
+.ai-saas-page .saas-slide-step {
+  color: #2864f0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.ai-saas-page .saas-screenshot-caption h3 {
+  margin: 6px 0;
+  color: #17243b;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-screenshot-caption p {
+  margin: 0;
+  color: #68758a;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ai-saas-page .saas-slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0 3px;
+}
+
+.ai-saas-page .saas-slider-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #d5deed;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ai-saas-page .saas-slider-dots button.active {
+  width: 25px;
+  background: #2864f0;
+}
+
+@media (max-width: 991px) {
+  .ai-saas-page .saas-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ai-saas-page .saas-dashboard-content h2 {
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 576px) {
+  .ai-saas-page .saas-dashboard-visual {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .ai-saas-page .saas-screenshot-slider {
+    padding: 10px;
+  }
+
+  .ai-saas-page .saas-screenshot-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ai-saas-page .saas-slider-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ai-saas-page .saas-slider-prev {
+    left: 7px;
+  }
+
+  .ai-saas-page .saas-slider-next {
+    right: 7px;
+  }
+
+  .ai-saas-page .saas-screenshot-caption h3 {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-saas-page .saas-dashboard-screenshot {
+    animation: none;
+  }
+
+  .ai-saas-page .saas-slider-arrow,
+  .ai-saas-page .saas-slider-dots button {
+    transition: none;
+  }
+}
+
+/* =========================================
+   6. HOW IT WORKS
+========================================= */
+
+.ai-saas-page .saas-steps-section {
+  background: #fff;
+}
+
+.ai-saas-page .saas-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.ai-saas-page .saas-step-card {
+  min-height: 225px;
+  padding: 25px;
+  border: 1px solid #e4eaf3;
+  border-radius: 15px;
+  background: #fff;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-saas-page .saas-step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(30, 56, 100, 0.08);
+}
+
+.ai-saas-page .saas-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+
+.ai-saas-page .saas-step-top span {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border-radius: 50%;
+  background: #2864f0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-saas-page .saas-step-top svg {
+  color: #2864f0;
+}
+
+.ai-saas-page .saas-step-card h3 {
+  margin: 0 0 10px;
+  color: #19263e;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.ai-saas-page .saas-step-card p {
+  margin: 0;
+  color: #68758a;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ai-saas-page .saas-compatibility {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 27px;
+  padding: 15px 20px;
+  color: #4c5d76;
+  border: 1px solid #e2eaf7;
+  border-radius: 10px;
+  background: #f6f9ff;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.ai-saas-page .saas-compatibility svg {
+  flex: 0 0 auto;
+  color: #2864f0;
+}
+
+/* =========================================
+   7. SECURITY / TRUST
+========================================= */
+
+.ai-saas-page .saas-trust-section {
+  padding: 85px 0;
+  background: linear-gradient(125deg, #091326, #0d1c34);
+}
+
+.ai-saas-page .saas-trust-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.ai-saas-page .saas-trust-grid h2 {
+  color: #f5f8ff;
+}
+
+.ai-saas-page .saas-trust-grid > div:first-child > p {
+  color: #a7b5ca;
+}
+
+.ai-saas-page .saas-trust-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ai-saas-page .saas-trust-points > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 105px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.ai-saas-page .saas-trust-points > div > svg {
+  flex: 0 0 auto;
+  color: #42d5b0;
+}
+
+.ai-saas-page .saas-trust-points strong,
+.ai-saas-page .saas-trust-points small {
+  display: block;
+}
+
+.ai-saas-page .saas-trust-points strong {
+  color: #f0f5ff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ai-saas-page .saas-trust-points small {
+  margin-top: 6px;
+  color: #9eacc2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   8. PRICING
+========================================= */
+
+.ai-saas-page .saas-pricing-section {
+  background: #f5f8fc;
+}
+
+.ai-saas-page .saas-trial-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 48px;
+  padding: 32px 36px;
+  border: 1px solid #d9e5ff;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #edf3ff, #fff);
+}
+
+.ai-saas-page .saas-trial-label {
+  color: #2864f0;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+.ai-saas-page .saas-trial-card h3 {
+  margin: 9px 0;
+  color: #14213a;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.ai-saas-page .saas-trial-card p {
+  max-width: 650px;
+  margin: 0;
+  color: #657187;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ai-saas-page .saas-trial-card .saas-btn {
+  flex: 0 0 auto;
+}
+
+.ai-saas-page .saas-pricing-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.ai-saas-page .saas-pricing-heading h3 {
+  margin: 0 0 8px;
+  color: #17243b;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ai-saas-page .saas-pricing-heading p {
+  margin: 0;
+  color: #6b788d;
+  font-size: 13px;
+}
+
+.ai-saas-page .saas-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.ai-saas-page .saas-price-card {
+  padding: 25px 21px;
+  border: 1px solid #e1e8f2;
+  border-radius: 14px;
+  background: #fff;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-saas-page .saas-price-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9ceff;
+  box-shadow: 0 14px 32px rgba(34, 65, 120, 0.08);
+}
+
+.ai-saas-page .saas-price-card h4 {
+  margin: 0;
+  color: #1b2a43;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ai-saas-page .saas-plan-duration {
+  display: block;
+  margin-top: 5px;
+  color: #8793a6;
+  font-size: 11px;
+}
+
+.ai-saas-page .saas-plan-price {
+  margin-top: 24px;
+  color: #1c2b44;
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.ai-saas-page .saas-plan-discount {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+  margin-top: 5px;
+}
+
+.ai-saas-page .saas-plan-discount del {
+  color: #9ba6b6;
+  font-size: 11px;
+}
+
+.ai-saas-page .saas-plan-discount span {
+  padding: 4px 7px;
+  color: #12835e;
+  border-radius: 5px;
+  background: #e7f8f0;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ai-saas-page .saas-plan-standard {
+  display: block;
+  min-height: 28px;
+  margin-top: 5px;
+  color: #8793a6;
+  font-size: 10px;
+}
+
+.ai-saas-page .saas-price-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding: 11px;
+  color: #2864f0;
+  border: 1px solid #d9e5ff;
+  border-radius: 8px;
+  background: #f5f8ff;
+  font-size: 11px;
+  font-weight: 800;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.ai-saas-page .saas-price-link:hover {
+  color: #fff;
+  background: #2864f0;
+}
+
+.ai-saas-page .saas-pricing-note {
+  max-width: 780px;
+  margin: 20px auto 0;
+  color: #8290a4;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* =========================================
+   FAQ
+========================================= */
+
+.ai-saas-page .saas-faq-section {
+  background: #fff;
+}
+
+.ai-saas-page .saas-faq-layout {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: start;
+  gap: 75px;
+}
+
+.ai-saas-page .saas-faq-intro {
+  position: sticky;
+  top: 30px;
+}
+
+.ai-saas-page .saas-faq-list {
+  display: grid;
+  gap: 11px;
+}
+
+.ai-saas-page .saas-faq-item {
+  overflow: hidden;
+  border: 1px solid #e5eaf2;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.ai-saas-page .saas-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 19px 21px;
+  color: #1b2941;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.ai-saas-page .saas-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ai-saas-page .saas-faq-item summary svg {
+  flex: 0 0 auto;
+  color: #2864f0;
+  transition: transform 0.2s ease;
+}
+
+.ai-saas-page .saas-faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.ai-saas-page .saas-faq-item > p {
+  margin: 0;
+  padding: 0 21px 20px;
+  color: #657187;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.ai-saas-page .saas-final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 95px 0;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(40, 100, 240, 0.23),
+      transparent 42%
+    ),
+    linear-gradient(120deg, #080f20, #0d1b34);
+  text-align: center;
+}
+
+.ai-saas-page .saas-final-cta .saas-container {
+  max-width: 760px;
+}
+
+.ai-saas-page .saas-final-cta h2 {
+  margin: 17px 0;
+  color: #f5f8ff;
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+}
+
+.ai-saas-page .saas-final-cta p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #aab7cc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ai-saas-page .saas-final-cta .saas-btn {
+  margin-top: 29px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .ai-saas-page .saas-hero-grid {
+    gap: 38px;
+  }
+
+  .ai-saas-page .saas-dashboard-grid,
+  .ai-saas-page .saas-trust-grid {
+    gap: 40px;
+  }
+
+  .ai-saas-page .saas-faq-layout {
+    gap: 40px;
+  }
+
+  .ai-saas-page .saas-price-card {
+    padding: 22px 16px;
+  }
+
+  .ai-saas-page .saas-plan-price {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ai-saas-page .saas-section {
+    padding: 78px 0;
+  }
+
+  .ai-saas-page .saas-hero {
+    padding: 85px 0;
+  }
+
+  .ai-saas-page .saas-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 65px;
+  }
+
+  .ai-saas-page .saas-hero-content {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .ai-saas-page .saas-hero-content h1,
+  .ai-saas-page .saas-hero-description {
+    margin-inline: auto;
+  }
+
+  .ai-saas-page .saas-hero-actions,
+  .ai-saas-page .saas-hero-points {
+    justify-content: center;
+  }
+
+  .ai-saas-page .saas-hero-visual {
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  .ai-saas-page .saas-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-saas-page .saas-industry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-saas-page .saas-industry-card > p {
+    min-height: auto;
+  }
+
+  .ai-saas-page .saas-dashboard-grid,
+  .ai-saas-page .saas-trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-saas-page .saas-dashboard-content {
+    max-width: 700px;
+  }
+
+  .ai-saas-page .saas-dashboard-visual {
+    max-width: 650px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .ai-saas-page .saas-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-saas-page .saas-pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-saas-page .saas-faq-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-saas-page .saas-faq-intro {
+    position: static;
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-saas-page .saas-container {
+    width: min(100% - 34px, 1160px);
+  }
+
+  .ai-saas-page .saas-section {
+    padding: 62px 0;
+  }
+
+  .ai-saas-page .saas-hero {
+    padding: 70px 0 75px;
+  }
+
+  .ai-saas-page .saas-hero-content h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1.8px;
+  }
+
+  .ai-saas-page .saas-hero-description {
+    font-size: 14px;
+  }
+
+  .ai-saas-page .saas-hero-actions {
+    flex-direction: column;
+  }
+
+  .ai-saas-page .saas-hero-actions .saas-btn {
+    width: 100%;
+  }
+
+  .ai-saas-page .saas-hero-points {
+    gap: 11px 15px;
+  }
+
+  .ai-saas-page .saas-hero-points span {
+    font-size: 10px;
+  }
+
+  .ai-saas-page .saas-hero-visual {
+    padding-inline: 0;
+  }
+
+  .ai-saas-page .saas-preview-window {
+    transform: none;
+  }
+
+  .ai-saas-page .saas-chat-body {
+    padding: 16px;
+  }
+
+  .ai-saas-page .saas-floating-lead {
+    right: -5px;
+    bottom: 48px;
+    padding: 9px;
+  }
+
+  .ai-saas-page .saas-floating-ai {
+    left: -5px;
+    padding: 9px;
+    font-size: 9px;
+  }
+
+  .ai-saas-page .saas-section-heading {
+    margin-bottom: 32px;
+  }
+
+  .ai-saas-page .saas-section-heading h2,
+  .ai-saas-page .saas-dashboard-content h2,
+  .ai-saas-page .saas-trust-grid h2,
+  .ai-saas-page .saas-faq-intro h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .ai-saas-page .saas-section-heading p,
+  .ai-saas-page .saas-dashboard-content > p,
+  .ai-saas-page .saas-trust-grid > div:first-child > p,
+  .ai-saas-page .saas-faq-intro > p {
+    font-size: 14px;
+  }
+
+  .ai-saas-page .saas-problem-grid,
+  .ai-saas-page .saas-feature-grid,
+  .ai-saas-page .saas-steps-grid,
+  .ai-saas-page .saas-pricing-grid,
+  .ai-saas-page .saas-trust-points {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-saas-page .saas-problem-card {
+    padding: 25px;
+  }
+
+  .ai-saas-page .saas-feature-card {
+    min-height: auto;
+  }
+
+  .ai-saas-page .saas-industry-card {
+    padding: 24px;
+  }
+
+  .ai-saas-page .saas-dashboard-visual {
+    padding: 12px;
+  }
+
+  .ai-saas-page .saas-dashboard-mock {
+    padding: 16px;
+  }
+
+  .ai-saas-page .saas-dashboard-stats {
+    gap: 6px;
+  }
+
+  .ai-saas-page .saas-dashboard-stats > div {
+    padding: 10px 8px;
+  }
+
+  .ai-saas-page .saas-dashboard-stats strong {
+    font-size: 9px;
+  }
+
+  .ai-saas-page .saas-step-card {
+    min-height: auto;
+  }
+
+  .ai-saas-page .saas-compatibility {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ai-saas-page .saas-trial-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .ai-saas-page .saas-trial-card .saas-btn {
+    width: 100%;
+  }
+
+  .ai-saas-page .saas-price-card {
+    padding: 24px;
+  }
+
+  .ai-saas-page .saas-faq-item summary {
+    padding: 16px;
+    font-size: 13px;
+  }
+
+  .ai-saas-page .saas-faq-item > p {
+    padding: 0 16px 17px;
+  }
+
+  .ai-saas-page .saas-final-cta {
+    padding: 70px 0;
+  }
+
+  .ai-saas-page .saas-final-cta h2 {
+    font-size: 33px;
+  }
+
+  .ai-saas-page .saas-final-cta p {
+    font-size: 13px;
+  }
+
+  .ai-saas-page .saas-final-cta .saas-btn {
+    width: 100%;
+  }
+}
+
+/* Respect visitor motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-saas-page *,
+  .ai-saas-page *::before,
+  .ai-saas-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================
+   CLIENT PORTAL SCREENSHOT LIGHTBOX
+========================================= */
+
+.ai-saas-page .saas-screenshot-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ai-saas-page .saas-dashboard-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.ai-saas-page .saas-dashboard-screenshot:hover {
+  transform: scale(1.015);
+}
+
+.ai-saas-page .saas-zoom-button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: rgba(10, 20, 40, 0.8);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* LIGHTBOX OVERLAY */
+
+.ai-saas-page .saas-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgb(3 9 22 / 79%);
+  backdrop-filter: blur(3px);
+}
+
+/* LIGHTBOX CONTAINER */
+
+.ai-saas-page .saas-lightbox-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, 100%);
+  max-height: 92vh;
+  padding: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 18px;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+}
+
+/* HEADER */
+
+.ai-saas-page .saas-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9edf4;
+}
+
+.ai-saas-page .saas-lightbox-header span {
+  color: #2864f0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.ai-saas-page .saas-lightbox-header h3 {
+  margin: 5px 0 0;
+  color: #17243b;
+  font-size: 19px;
+}
+
+.ai-saas-page .saas-lightbox-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #27364d;
+  background: #f0f3f8;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ai-saas-page .saas-lightbox-close:hover {
+  color: #fff;
+  background: #2864f0;
+}
+
+/* IMAGE AREA */
+
+.ai-saas-page .saas-lightbox-image-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  flex: 1;
+  padding: 20px 55px;
+  overflow: hidden;
+}
+
+.ai-saas-page .saas-lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+/* PREVIOUS / NEXT */
+
+.ai-saas-page .saas-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: #2864f0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.ai-saas-page .saas-lightbox-arrow:hover {
+  background: #174bc4;
+}
+
+.ai-saas-page .saas-lightbox-prev {
+  left: 5px;
+}
+
+.ai-saas-page .saas-lightbox-next {
+  right: 5px;
+}
+
+/* FOOTER */
+
+.ai-saas-page .saas-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #e9edf4;
+}
+
+.ai-saas-page .saas-lightbox-footer p {
+  margin: 0;
+  color: #68758a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-saas-page .saas-lightbox-footer span {
+  flex: 0 0 auto;
+  color: #2864f0;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* DOTS */
+
+.ai-saas-page .saas-lightbox-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.ai-saas-page .saas-lightbox-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: #cbd5e1;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-saas-page .saas-lightbox-dots button.active {
+  width: 25px;
+  background: #2864f0;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .ai-saas-page .saas-lightbox {
+    padding: 10px;
+  }
+
+  .ai-saas-page .saas-lightbox-content {
+    max-height: 94vh;
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .ai-saas-page .saas-lightbox-header h3 {
+    font-size: 15px;
+  }
+
+  .ai-saas-page .saas-lightbox-image-wrap {
+    padding: 15px 35px;
+  }
+
+  .ai-saas-page .saas-lightbox-image {
+    max-height: 58vh;
+  }
+
+  .ai-saas-page .saas-lightbox-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ai-saas-page .saas-lightbox-prev {
+    left: 0;
+  }
+
+  .ai-saas-page .saas-lightbox-next {
+    right: 0;
+  }
+
+  .ai-saas-page .saas-lightbox-footer {
+    align-items: flex-start;
+  }
+
+  .ai-saas-page .saas-lightbox-footer p {
+    font-size: 11px;
+  }
+}
