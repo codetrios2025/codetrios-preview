@@ -1,4 +1,3 @@
-
 # CodeTrios - Robots.txt
 # Website: https://www.codetrios.com/
 

@@ -101,7 +101,7 @@ function App() {
               path="/website-maintenance-services"
               element={<WebsiteMaintenance />}
             />
-            <Route path="ai-automation-solutions" element={<AIAutomation />} />
+            <Route path="/ai-automation-solutions" element={<AIAutomation />} />
 
             {/* product Routes */}
             <Route path="/ai-chatbot-saas" element={<AIChatbotSaaS />} />
@@ -116,9 +116,9 @@ function App() {
         </Routes>
       </Suspense>
       <WhatsAppButton />
-      {/* <Suspense fallback={null}>
-      <Chatbot />
-    </Suspense>  */}
+      <Suspense fallback={null}>
+        <Chatbot />
+      </Suspense>
     </>
   );
 }

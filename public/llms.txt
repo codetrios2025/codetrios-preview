@@ -1,4 +1,3 @@
-
 # CodeTrios
 
 > CodeTrios is a web development and digital solutions company in India, providing website design, web development, eCommerce development, custom software solutions, web application development, UI/UX design, AI automation, website maintenance, digital strategy consulting, web hosting, and SEO/GEO services.
@@ -181,7 +180,7 @@ Contact CodeTrios directly for project requirements, pricing, timelines, and ser
 
 ## Official Social Profiles
 
-- LinkedIn: https://www.linkedin.com/in/code-trio-90ba31385/
+- LinkedIn: https://www.linkedin.com/in/code-trios-367113458/
 - Facebook: https://www.facebook.com/profile.php?id=61581161434863
 - Instagram: https://www.instagram.com/trioscode/
 
