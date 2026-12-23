@@ -116,9 +116,9 @@ function App() {
         </Routes>
       </Suspense>
       <WhatsAppButton />
-      <Suspense fallback={null}>
+      {/* <Suspense fallback={null}>
         <Chatbot />
-      </Suspense>
+      </Suspense> */}
     </>
   );
 }
