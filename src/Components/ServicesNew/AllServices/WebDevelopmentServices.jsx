@@ -412,7 +412,6 @@ export default function WebDevelopmentService(){
       <SchemaGraph
           pageType="service"
           pageName="Web Development Services"
-          pageDescription="CodeTrios provides web development services in India, including custom website development, frontend and backend development, ecommerce platforms, web applications, CMS development and API integration for businesses."
           pageUrl="https://www.codetrios.com/web-development-services"
           serviceName="Web Development Services"
           serviceDescription="Professional web development services for businesses in India, covering responsive websites, custom web solutions, web applications, ecommerce development, CMS platforms and third-party integrations."

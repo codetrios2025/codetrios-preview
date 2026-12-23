@@ -32,7 +32,7 @@ const SERVICES = [
     short: "Fast, secure, scalable builds",
     text: "Need more than a basic & normal website? We build custom websites and web platforms using modern frontend and backend technologies, with a focus on performance, security, and scalability.",
     chips: ["React", "APIs", "Performance"],
-    href: "/Explore Web Development Services",
+    href: "/web-development-services",
   },
   {
     tag: "Commerce & Growth",
@@ -156,7 +156,7 @@ export default function ServicesSlider() {
                           aria-roledescription="slide"
                           aria-label={`${i + 1} of ${n}: ${s.title}`}
                           aria-hidden={on ? undefined : true}
-                          inert={on ? undefined : ""}
+                          inert={on ? undefined : true}
                         >
                           <Scene />
                           <div className="svSlide__info">

@@ -455,7 +455,6 @@ export default function WebsiteMaintenanceServices(){
       <SchemaGraph
           pageType="service"
           pageName="Website Maintenance Services"
-          pageDescription="CodeTrios provides website maintenance services in India, helping businesses maintain secure, updated and functional websites through regular updates, security checks, backups, bug fixing, performance optimisation and technical support."
           pageUrl="https://www.codetrios.com/website-maintenance-services"
           serviceName="Website Maintenance Services"
           serviceDescription="Website maintenance and technical support services including website updates, WordPress and Drupal maintenance, security checks, website backups, bug fixing, performance optimisation, database support and ongoing website improvements."

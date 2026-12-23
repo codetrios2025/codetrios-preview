@@ -22,8 +22,8 @@
     // the bot sends them to the contact page instead.
     contact: {
       email: "info@codetrios.com",
-      phone: "",        // e.g. "+91 00000 00000"
-      whatsapp: "",     // e.g. "https://wa.me/910000000000"
+      phone: "+91 8882309150",
+      whatsapp: "https://wa.me/919311444685",
       hours: "",        // e.g. "Mon–Sat, 10am–7pm IST"
       page: "https://www.codetrios.com/contact-us"
     },
@@ -34,7 +34,7 @@
     //  2. leadEmail:    opens the visitor's mail app with a prefilled message
     //  3. neither:      lead is shown back to the visitor and sent to contact page
     leadEndpoint: "",
-    leadEmail: "info@codetrios.com",
+    leadEmail: "",
 
     greeting:
       "Hi! I'm the CodeTrios assistant. I can tell you about our services, " +
@@ -229,6 +229,12 @@
         "You can read more about us on our About page.",
       links: [["About us", P + "about-us"]],
       replies: ["Our services", "Portfolio", "Contact us"]
+    },
+    {
+      id: "service-area",
+      keys: ["location", "where are you", "where are you located", "where do you work", "service area", "service location", "country", "countries", "india", "australia", "serve australia", "serve india"],
+      answer: "We serve clients in India and Australia.",
+      replies: ["Our services", "Contact us", "Get a quote"]
     },
     {
       id: "pricing",
@@ -488,17 +494,11 @@
         }).catch(function () {
           done("Sorry, I couldn't send that just now. Please use our contact page and include:\n\n" + summary);
         });
-      } else if (CONFIG.leadEmail) {
-        done("Thanks, " + d.name + "! I've prepared an email to our team. Press send in your mail app to complete your request.");
-        setTimeout(function () {
-          location.href = "mailto:" + CONFIG.leadEmail + "?subject=" + encodeURIComponent("Quote request from website chatbot") +
-            "&body=" + encodeURIComponent(summary + "\n\nPage: " + location.href);
-        }, 900);
       } else {
-        done("Thanks, " + d.name + "! Here is what I have:\n\n" + summary +
-          "\n\nPlease share it through our contact page so the team receives it.");
-        // surface the contact link
-        setTimeout(function () { addMsg("Open the contact page", "b", [["Contact us", CONFIG.contact.page]]); }, 1200);
+        done("Thanks, " + d.name + "! I cannot submit your details here. Please use the contact page to send your project information.");
+        setTimeout(function () {
+          location.href = "/contact-us";
+        }, 900);
       }
     }
 

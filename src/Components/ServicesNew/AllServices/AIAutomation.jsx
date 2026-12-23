@@ -461,7 +461,6 @@ export default function AIAutomationServices(){
       <SchemaGraph
           pageType="service"
           pageName="AI & Automation Solutions"
-          pageDescription="CodeTrios provides AI and automation solutions including AI chatbot development, business process automation, AI integrations, intelligent data processing and custom AI-powered web applications."
           pageUrl="https://www.codetrios.com/ai-automation-solutions"
           serviceName="AI & Automation Solutions"
           serviceDescription="AI chatbot development, business process automation, workflow automation, AI integrations and custom AI-powered application development."

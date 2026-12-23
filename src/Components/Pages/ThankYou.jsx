@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import SeoData from "../SEO/Seo.json";
+import SchemaGraph from "../SEO/Schema/SchemaGraph.jsx";
 //Icon
 
 //Components
 
 const ThankyouPage = () => {
+  const seo = SeoData["thank-you"];
+
   useEffect(() => {
     // Prevent duplicate conversion tracking on refresh
     const conversionTracked = sessionStorage.getItem(
@@ -26,10 +30,18 @@ const ThankyouPage = () => {
   return (
     <>
     <Helmet>
-        <title>Thank You | CodeTrios</title>
+        <title>{seo.title}</title>
+        <meta
+          name="description"
+          content={seo.description}
+        />
         <meta name="robots" content="noindex, follow"/>
-        <link rel="canonical" href="https://www.codetrios.com/thank-you"/>
+        <link rel="canonical" href={seo.canonical}/>
       </Helmet>
+      <SchemaGraph
+        pageName={seo.title}
+        pageUrl={seo.canonical}
+      />
       <div>
         <div className="thanksPage">
           <h1>Thank You for your interest!</h1>

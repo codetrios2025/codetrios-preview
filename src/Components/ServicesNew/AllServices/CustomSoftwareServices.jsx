@@ -427,7 +427,6 @@ export default function CustomSoftwareService(){
       <SchemaGraph
           pageType="service"
           pageName="Custom Software Solutions"
-          pageDescription="CodeTrios provides custom software development services in India, building business applications, automation systems, API integrations, enterprise software, and scalable digital solutions."
           pageUrl="https://www.codetrios.com/custom-software-solutions"
           serviceName="Custom Software Solutions"
           serviceDescription="Custom software development services for business applications, automation, API integrations, enterprise systems, software modernization, and scalable digital solutions."

@@ -307,7 +307,6 @@ useEffect(() => {
 
         // WebPage Schema
         pageName={PAGE_TITLE}
-        pageDescription={PAGE_DESCRIPTION}
         pageUrl={PAGE_URL}
 
         // SoftwareApplication Schema

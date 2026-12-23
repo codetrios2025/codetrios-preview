@@ -84,6 +84,7 @@ const technologyGroups = [
         applications: [
             'Responsive website development',
             'Frontend web application development',
+            'Cross-platform mobile app development with React Native',
             'Interactive user interfaces',
             'Custom website development'
         ]
@@ -105,6 +106,7 @@ const technologyGroups = [
         applications: [
             'Custom backend development',
             'Business application development',
+            'Development and integration of REST APIs',
             'Server-side programming',
             'API and database integration'
         ]
@@ -397,7 +399,6 @@ const TechnologiesPage = ()=>{
         <SchemaGraph
             pageType="technology"
             pageName="Web Development Technologies & Expertise"
-            pageDescription="CodeTrios is a web development and digital solutions company in India using modern frontend, backend, database, CMS, cloud, AI, UI/UX, and development technologies to build websites, web applications, ecommerce platforms, and custom software solutions."
             pageUrl="https://www.codetrios.com/technologies"
             breadcrumbs={[
                 {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 //Icon
 import NetworkBackground from '../UI/NetworkBackground.jsx';
@@ -21,7 +21,6 @@ const portfolioData = [
     tag:"Website Design & Development",
     content:"React.js, Node.js",
     image: nhdc,
-    link: "",
   },
   {
     id: 1,
@@ -29,7 +28,6 @@ const portfolioData = [
     tag:"Website Design & Development",
     content:"WordPress",
     image: cretecent,
-    link: "",
   },
   {
     id: 2,
@@ -37,7 +35,6 @@ const portfolioData = [
     tag:"Website Design & Development",
     content:"React.js , Node.js",
     image: portfolio1,
-    link: "",
   },
   {
     id: 3,
@@ -45,7 +42,6 @@ const portfolioData = [
     tag:"Website Design & Development",
     content:"React.js , Node.js",
     image: portfolio2,
-    link: "",
   },
   {
     id: 4,
@@ -53,7 +49,6 @@ const portfolioData = [
     tag:"Website Design & Development",
     content:"PHP, HTML, CSS, JavaScript",
     image: portfolio3,
-    link: "",
   },
   {
     id: 5,
@@ -61,7 +56,6 @@ const portfolioData = [
     tag:"Website Design & Development",
     content:"PHP, HTML, CSS, JavaScript",
     image: portfolio4,
-    link: "",
   },
 ];
 
@@ -73,7 +67,6 @@ const PortfolioPage = () => {
       <SchemaGraph
         pageType="portfolio"
         pageName="Web Development Portfolio & Projects | CodeTrios"
-        pageDescription="Explore CodeTrios portfolio of websites, web applications, ecommerce platforms, CMS solutions, UI/UX projects, and custom software developed for businesses across different industries."
         pageUrl="https://www.codetrios.com/portfolio"
         breadcrumbs={[
             {
@@ -116,7 +109,13 @@ const PortfolioPage = () => {
                   {portfolioData.map((item) => (
                     <article className="projectBox" key={item.id}>
                         <div className="projectImg">
-                          <span className="scrollAnime" style={{backgroundImage: `url(${item.image})`,}}></span>
+                          <img
+                            className="scrollAnime"
+                            src={item.image}
+                            alt={`Screenshot of ${item.title} project`}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </div>
                           <div className="content">
                               <div className="tags">

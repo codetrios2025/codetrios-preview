@@ -466,7 +466,6 @@ export default function DigitalStrategyService(){
       <SchemaGraph
           pageType="service"
           pageName="Digital Strategy Consulting Services"
-          pageDescription="CodeTrios provides digital strategy consulting services in India, helping businesses plan digital transformation, select suitable technologies, improve business processes and develop practical roadmaps for websites, software applications, SEO, GEO and AI integration."
           pageUrl="https://www.codetrios.com/digital-strategy-consulting"
           serviceName="Digital Strategy Consulting Services"
           serviceDescription="Digital strategy consulting covering digital transformation planning, website strategy, technology consulting, business process automation, digital product planning, SEO and GEO strategy, website optimisation and AI integration."

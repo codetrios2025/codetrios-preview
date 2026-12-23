@@ -385,7 +385,6 @@ export default function UiUxDesignService(){
       <SchemaGraph
           pageType="service"
           pageName="UI UX Design Services"
-          pageDescription="CodeTrios provides UI/UX design services in India for websites, mobile applications, SaaS products and digital platforms, focusing on intuitive interfaces and user-friendly experiences."
           pageUrl="https://www.codetrios.com/ui-ux-design-services"
           serviceName="UI UX Design Services"
           serviceDescription="Professional UI/UX design services for website interfaces, mobile applications, web applications, dashboards, wireframes and interactive prototypes."

@@ -402,7 +402,6 @@ export default function WebHostingService(){
       <SchemaGraph
           pageType="service"
           pageName="Web Hosting Services"
-          pageDescription="CodeTrios provides web hosting services to help businesses deploy and maintain reliable websites and web applications."
           pageUrl="https://www.codetrios.com/web-hosting-services"
           serviceName="Web Hosting Services"
           serviceDescription="Web hosting services for websites and web applications."

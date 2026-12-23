@@ -158,7 +158,6 @@ export default function Aboutus(){
         <SchemaGraph
             pageType="about"
             pageName="About CodeTrios"
-            pageDescription="CodeTrios is a web development and digital solutions company in India providing website design, web development, ecommerce development, web application development, UI/UX design, custom software development, digital strategy consulting, web hosting, and SEO & GEO services."
             pageUrl="https://www.codetrios.com/about-us"
             breadcrumbs={[
                 {
@@ -203,7 +202,7 @@ export default function Aboutus(){
                       <p>CodeTrios was built around a simple idea: make quality web development and digital solutions accessible to businesses that want to grow.</p>
                       <p>We are a team of developers with more than 12 years of combined industry experience in website development, custom applications, CMS platforms, and modern web technologies.</p>
                       <p>We take time to understand what a business actually needs before recommending a solution. Whether it's building a website from scratch, improving an existing platform, or developing a custom application, our focus stays on usability, performance, and long-term value.</p>
-                      <p>Based in Delhi NCR, CodeTrios works with businesses looking for dependable web development and technology services in India and beyond.</p>
+                      <p>Based in Delhi NCR, we serve clients in India and Australia.</p>
                       <p>We can maintain your current website also with new ideas and security. </p>
                     </div>
                   </div>

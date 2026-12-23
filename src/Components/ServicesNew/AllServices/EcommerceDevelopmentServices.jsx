@@ -432,7 +432,6 @@ export default function EcommerceDevelopmentService(){
       <SchemaGraph
           pageType="service"
           pageName="Ecommerce Development Company in India"
-          pageDescription="CodeTrios provides ecommerce development services in India for businesses that need scalable online stores, ecommerce platforms, custom functionality, integrations, and conversion-focused shopping experiences."
           pageUrl="https://www.codetrios.com/ecommerce-development-services"
           serviceName="Ecommerce Development Services"
           serviceDescription="Ecommerce development services for Shopify, WooCommerce, and custom online stores, including ecommerce functionality, integrations, payments, and performance optimization."

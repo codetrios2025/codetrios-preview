@@ -1,5 +1,19 @@
 <?php
-require "db.php";
+require_once __DIR__ . "/config.php";
+
+$authUser = $_SERVER["PHP_AUTH_USER"] ?? "";
+$authPass = $_SERVER["PHP_AUTH_PW"] ?? "";
+
+if (
+    !hash_equals(ENQUIRIES_AUTH_USER, $authUser) ||
+    !password_verify($authPass, ENQUIRIES_AUTH_PASSWORD_HASH)
+) {
+    header('WWW-Authenticate: Basic realm="CodeTrios Enquiries", charset="UTF-8"');
+    http_response_code(401);
+    exit("Authentication required.");
+}
+
+require __DIR__ . "/db.php";
 
 /* Pagination settings */
 $limit = 10; // records per page

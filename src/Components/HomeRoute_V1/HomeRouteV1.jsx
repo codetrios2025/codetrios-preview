@@ -68,7 +68,6 @@ const HomeRouteV1 = () => {
       <SEO page="home" />
       <SchemaGraph
         pageName={homeSeo.title}
-        pageDescription={homeSeo.description}
         pageUrl={homeSeo.canonical}
       />
       <HomeServiceSchema />

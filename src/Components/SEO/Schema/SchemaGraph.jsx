@@ -1,5 +1,6 @@
 
 import React from "react";
+import SeoData from "../Seo.json";
 
 import OrganizationSchema from "./OrganizationSchema";
 import WebsiteSchema from "./WebsiteSchema";
@@ -14,7 +15,6 @@ const SchemaGraph = ({
   pageType = "website",
 
   pageName,
-  pageDescription,
   pageUrl,
 
   serviceName,
@@ -34,8 +34,16 @@ const SchemaGraph = ({
   itemListDescription,
   itemListItems = [],
 }) => {
+  const pageSeo = Object.values(SeoData).find(
+    (seo) => seo.canonical === pageUrl
+  );
+
+  if (pageUrl && !pageSeo) {
+    throw new Error(`Missing SEO metadata for ${pageUrl}.`);
+  }
+
   const hasWebPageData = Boolean(
-    pageName && pageDescription && pageUrl
+    pageName && pageSeo?.description && pageUrl
   );
 
   const hasServiceData =
@@ -74,7 +82,7 @@ const SchemaGraph = ({
       {hasWebPageData && (
         <WebPageSchema
           name={pageName}
-          description={pageDescription}
+          description={pageSeo.description}
           url={pageUrl}
         />
       )}

@@ -385,7 +385,6 @@ export default function WebsiteDesignService(){
       <SchemaGraph
           pageType="service"
           pageName="Website Design Company in India"
-          pageDescription="CodeTrios provides website design services in India, creating responsive, user-friendly, SEO-friendly, and conversion-focused websites for businesses, startups, organizations, and growing brands."
           pageUrl="https://www.codetrios.com/website-design-services"
           serviceName="Website Design Services"
           serviceDescription="Website design services in India for businesses, startups, organizations, and growing brands."

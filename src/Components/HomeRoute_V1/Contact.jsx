@@ -33,13 +33,18 @@ const ContactUs = ({ onSuccess }) => {
   const [captchaToken, setCaptchaToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [apiMessage, setApiMessage] = useState("");
-  const [shouldLoadRecaptcha, setShouldLoadRecaptcha] = useState(
-    () => !("IntersectionObserver" in window),
-  );
+  const [shouldLoadRecaptcha, setShouldLoadRecaptcha] = useState(false);
 
   useEffect(() => {
     const element = recaptchaContainerRef.current;
-    if (!element || !("IntersectionObserver" in window)) return undefined;
+    if (!element) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      const timeoutId = window.setTimeout(
+        () => setShouldLoadRecaptcha(true),
+        0,
+      );
+      return () => window.clearTimeout(timeoutId);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

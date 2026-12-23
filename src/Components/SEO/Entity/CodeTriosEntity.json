@@ -12,13 +12,33 @@
   "logo": {
     "@type": "ImageObject",
     "@id": "https://www.codetrios.com/#logo",
-    "url": "https://www.codetrios.com/codetrios_logo.webp",
-    "contentUrl": "https://www.codetrios.com/codetrios_logo.webp"
+    "url": "https://www.codetrios.com/codetrios_logo.svg",
+    "contentUrl": "https://www.codetrios.com/codetrios_logo.svg"
   },
 
-  "areaServed": {
-    "@type": "Country",
-    "name": "India"
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "India"
+    },
+    {
+      "@type": "Country",
+      "name": "Australia"
+    }
+  ],
+
+  "telephone": [
+    "+91 8882309150",
+    "+91 9311444685"
+  ],
+
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Codetrios 711 Sector -31",
+    "addressLocality": "Faridabad",
+    "addressRegion": "Haryana",
+    "addressCountry": "India",
+    "postalCode": "121003"
   },
 
   "knowsAbout": [

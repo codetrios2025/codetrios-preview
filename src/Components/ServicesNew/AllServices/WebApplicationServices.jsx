@@ -432,7 +432,6 @@ export default function WebApplicationService(){
       <SchemaGraph
           pageType="service"
           pageName="Web Application Development Services"
-          pageDescription="CodeTrios provides custom web application development services in India for businesses that need scalable, secure and high-performance web applications."
           pageUrl="https://www.codetrios.com/web-application-development"
           serviceName="Web Application Development"
           serviceDescription="Custom web application development services for businesses and organizations."

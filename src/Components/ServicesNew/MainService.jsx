@@ -274,7 +274,7 @@ const serviceData = [
     title : "Website Maintenance",
     icon : Wrench,
     content : "Keep your website updated and running smoothly with bug fixes, security updates, backups, performance improvements, and ongoing support.",
-    link : "/website-maintenance",
+    link : "/website-maintenance-services",
     services:[
       {
         title: "Regular bug fixes and small updates",
@@ -391,7 +391,7 @@ const serviceData = [
     title : "AI & Automation",
     icon : Bot,
     content : "Explore practical AI integrations and workflow automation that can help reduce repetitive tasks and improve business efficiency.",
-    link : "/ai-automation-services",
+    link : "/ai-automation-solutions",
     services:[
       {
         title: "AI-powered workflow solutions",
@@ -622,7 +622,6 @@ export default function ServicesScreen() {
     <SchemaGraph
         pageType="website"
         pageName="Web Design, Development & Digital Solutions Services"
-        pageDescription="CodeTrios provides website design, web development, ecommerce development, web application development, UI/UX design, custom software development, digital strategy consulting, web hosting, and SEO & GEO services for businesses and organizations in India."
         pageUrl="https://www.codetrios.com/services"
         breadcrumbs={[
             {

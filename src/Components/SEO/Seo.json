@@ -122,6 +122,12 @@
     "description": "Add an AI chatbot to your website with CodeTrios. Answer visitor questions using your website content and manage customer enquiries from one platform.",
     "keywords": "AI chatbot for website, website AI chatbot, AI chatbot India, business website chatbot, AI customer support chatbot, website visitor support, CodeTrios AI Chatbot",
     "canonical": "https://www.codetrios.com/ai-chatbot-saas"
+  },
+
+  "thank-you": {
+    "title": "Thank You | CodeTrios",
+    "description": "Thank you for contacting CodeTrios. We have received your project enquiry and will be in touch.",
+    "canonical": "https://www.codetrios.com/thank-you"
   }
 }
  

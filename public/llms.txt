@@ -5,9 +5,10 @@
 Website: https://www.codetrios.com/
 Business Name: CodeTrios
 Industry: Web Development and Digital Solutions
-Primary Market: India
+Primary Market: India and Australia
 Email: info@codetrios.com
-Phone: +91 8882309150
+Phones: +91 8882309150, +91 9311444685
+Address: Codetrios 711 Sector -31, Faridabad, Haryana, India - 121003
 
 ## About CodeTrios
 
@@ -175,6 +176,8 @@ For website design, web development, custom software, ecommerce, AI automation, 
 - Contact Page: https://www.codetrios.com/contact-us
 - Email: info@codetrios.com
 - Phone: +91 8882309150
+- Phone: +91 9311444685
+- Address: Codetrios 711 Sector -31, Faridabad, Haryana, India - 121003
 
 Contact CodeTrios directly for project requirements, pricing, timelines, and service availability.
 

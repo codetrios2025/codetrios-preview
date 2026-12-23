@@ -430,7 +430,6 @@ export default function GeoSeoService(){
       <SchemaGraph
         pageType="service"
         pageName="GEO & SEO Services"
-        pageDescription="CodeTrios provides SEO, Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) services to help businesses improve organic search performance and discoverability across AI-powered search platforms."
         pageUrl="https://www.codetrios.com/geo-seo-services"
         serviceName="GEO & SEO Services"
         serviceDescription="SEO, GEO and AEO solutions covering technical optimization, keyword research, content optimization, local SEO and AI search discoverability."

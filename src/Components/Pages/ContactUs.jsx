@@ -4,11 +4,22 @@ import { Container, Row, Col } from "react-bootstrap";
 import NetworkBackground from '../UI/NetworkBackground.jsx';
 import { Mail, Phone, MapPin   } from "lucide-react";
 import ContactUs from "../HomeRoute_V1/Contact.jsx";
+import SEO from "../SEO/websiteMeta.jsx";
+import SchemaGraph from "../SEO/Schema/SchemaGraph.jsx";
 
 
 const ContactUsPage = () => {
   return (
     <>
+      <SEO page="contact" />
+      <SchemaGraph
+        pageName="Contact CodeTrios | Web Development & Digital Solutions"
+        pageUrl="https://www.codetrios.com/contact-us"
+        breadcrumbs={[
+          { name: "Home", url: "https://www.codetrios.com/" },
+          { name: "Contact", url: "https://www.codetrios.com/contact-us" },
+        ]}
+      />
       <div className='servicesPage innerPageBg'>
         <div className="innerHeroBanner">
             <NetworkBackground />
