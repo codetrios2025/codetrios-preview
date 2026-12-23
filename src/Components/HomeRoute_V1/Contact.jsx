@@ -98,7 +98,7 @@ const ContactUs = ({ onSuccess }) => {
 
     try {
       const res = await axios.post(
-        "../../api/contact-submit.php",
+        "https://www.codetrios.com/api/submit-contact.php",
         {
           firstname: formData.firstname,
           lastname: formData.lastname,
