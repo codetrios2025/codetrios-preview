@@ -57,7 +57,6 @@ const ThankyouPage = lazy(() => import("./Components/Pages/ThankYou"));
 const NotFound = lazy(() => import("./Components/Pages/404"));
 
 import WhatsAppButton from "./Components/Common/WhatsAppButton";
-import Chatbot from "./Chatbot";
 function App() {
   return (
     <>
@@ -116,9 +115,6 @@ function App() {
         </Routes>
       </Suspense>
       <WhatsAppButton />
-      <Suspense fallback={null}>
-        <Chatbot />
-      </Suspense>
     </>
   );
 }

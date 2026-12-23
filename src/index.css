@@ -458,10 +458,10 @@ header .mainMenu ul li .subMenuMob ul{margin: 0;}
 .projectBox h4{color: var(--ct-gray);margin: 0;font-size: 14px;font-weight: 400;}
 .projectBox h5 {color: var(--ct-gray);margin: 15px 0 10px;font-weight: 500;}
 /* portfolio css */
-.WhatsAppBtn{width: 52px;height: 52px;background: rgb(37, 211, 102);position: fixed;bottom: 20px;right: 80px;border-radius: 50%;display: flex;align-items: center;justify-content: center;box-shadow: 0 6px 20px rgba(0, 0, 0, .25);transition:.15s; z-index: 9999;}
+.WhatsAppBtn{width: 60px;height: 60px;background: rgb(37, 211, 102);position: fixed;bottom: 100px;right: 24px;border-radius: 50%;display: flex;align-items: center;justify-content: center;box-shadow: 0 6px 20px rgba(0, 0, 0, .25);transition:.15s; z-index: 9999;}
 .WhatsAppBtn svg{width: 26px;height: 26px;}
 .WhatsAppBtn:hover {transform: scale(1.07);}
-
+.launcher{width: 54px!important;height: 54px!important;}
 .contactBox{position: relative;display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));width: 960px;max-width: 100%;margin: 0 auto;gap: 20px;}
 .contactBox .box{border: 1px solid var(--ct-border);display: flex;flex-direction: column;border-radius: 20px;padding: 20px;align-items: center;background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));}
 .contactBox .box span{color: var(--ct-gray);margin-bottom: 10px;}
@@ -676,15 +676,15 @@ background: #f0f0f0;
   .contactBox .box span svg {width: 30px;height: 30px;}
   #ct-launch{width: 46px!important;height: 46px!important;}
   #ct-launch svg{width: 20px!important;height: 20px!important;}
-  .WhatsAppBtn{width: 46px;height: 46px;right: 80px;}
-  .WhatsAppBtn svg {width: 20px;height: 20px;}
+  /* .WhatsAppBtn{width: 46px;height: 46px;right: 80px;}
+  .WhatsAppBtn svg {width: 20px;height: 20px;} */
 
   .noFound .content h1{    font-size: 50px;} 
 }
 
 
 @media (max-width: 580px) {
-  .WhatsAppBtn{    bottom: 12px;right: 65px;}
+  /* .WhatsAppBtn{    bottom: 12px;right: 65px;} */
 
   .ctBtn{font-size: 13px;padding: 10px 8px;}
 

@@ -98,7 +98,7 @@ const ContactUs = ({ onSuccess }) => {
 
     try {
       const res = await axios.post(
-        "https://www.codetrios.com/api/submit-contact.php",
+        "/api/contact-submit.php",
         {
           firstname: formData.firstname,
           lastname: formData.lastname,
@@ -127,8 +127,10 @@ const ContactUs = ({ onSuccess }) => {
       navigate("/thank-you");
     } catch (err) {
       console.error(err);
+      const responseData = err?.response?.data;
       setApiMessage(
-        err?.response?.data?.message ||
+        responseData?.message ||
+          responseData?.error ||
           "Something went wrong. Please try again later.",
       );
     } finally {
